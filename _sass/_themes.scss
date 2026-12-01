@@ -80,21 +80,21 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  // Redesign palette (dark): neutral charcoal (no warm/cream tint), same accent hue as light
-  --global-bg-color: #181a1b;
-  --global-code-bg-color: #1f2123;
-  --global-text-color: #ecedee;
-  --global-text-color-light: #9ba1a6;
+  // Redesign palette (dark): true black (OLED) with neutral grays, same accent hue as light
+  --global-bg-color: #000000;
+  --global-code-bg-color: #0d0d0d;
+  --global-text-color: #e6edf3;
+  --global-text-color-light: #9198a1;
   --global-theme-color: #86add0;
   --global-hover-color: #86add0;
-  --global-hover-text-color: #181a1b;
-  --global-footer-bg-color: #181a1b;
-  --global-footer-text-color: #9ba1a6;
-  --global-footer-link-color: #9ba1a6;
-  --global-distill-app-color: #9ba1a6;
-  --global-divider-color: #2a2d30;
-  --global-heading-border-color: #2a2d30;
-  --global-card-bg-color: #1f2123;
+  --global-hover-text-color: #000000;
+  --global-footer-bg-color: #000000;
+  --global-footer-text-color: #9198a1;
+  --global-footer-link-color: #9198a1;
+  --global-distill-app-color: #9198a1;
+  --global-divider-color: #21262d;
+  --global-heading-border-color: #21262d;
+  --global-card-bg-color: #0a0a0a;
   --rd-shadow: 0 2px 12px -4px rgba(0, 0, 0, 0.55);
   --global-back-to-top-bg-color: rgba(
     #{color.channel(v.$white-color, "red", v.$space: rgb)},
