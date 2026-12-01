@@ -33,7 +33,7 @@
     function setTheme(t) {
       root.setAttribute('data-theme', t);
       var tc = document.querySelector('meta[name="theme-color"]');
-      if (tc) tc.setAttribute('content', t === 'dark' ? '#0f141a' : '#ffffff');
+      if (tc) tc.setAttribute('content', t === 'dark' ? '#000000' : '#ffffff');
     }
 
     var state = 'system';
