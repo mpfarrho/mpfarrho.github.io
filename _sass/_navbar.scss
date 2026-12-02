@@ -44,7 +44,7 @@
 
 .dropdown-item.active,
 .dropdown-item:active {
-  background-color: var(--global-hover-color);
+  background-color: var(--global-accent-line-color);
   color: var(--global-hover-text-color) !important;
 
   &:hover {

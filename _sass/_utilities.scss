@@ -88,11 +88,11 @@ progress::-webkit-progress-bar {
 }
 
 progress::-webkit-progress-value {
-  background-color: var(--global-theme-color);
+  background-color: var(--global-accent-line-color);
 }
 
 progress::-moz-progress-bar {
-  background-color: var(--global-theme-color);
+  background-color: var(--global-accent-line-color);
 }
 
 .progress-container {
@@ -106,7 +106,7 @@ progress::-moz-progress-bar {
 }
 
 .progress-bar {
-  background-color: var(--global-theme-color);
+  background-color: var(--global-accent-line-color);
   width: 0%;
   display: block;
   height: inherit;
@@ -169,7 +169,7 @@ html.transition *:after {
     }
 
     &:hover {
-      background-color: var(--global-hover-color) !important;
+      background-color: var(--global-accent-line-color) !important;
       color: var(--global-hover-text-color) !important;
     }
   }
@@ -190,18 +190,18 @@ nav[data-toggle="toc"] {
 
     &:hover {
       color: var(--global-hover-color);
-      border-left-color: var(--global-hover-color);
+      border-left-color: var(--global-accent-line-color);
     }
   }
 
   .nav-link.active {
     color: var(--global-theme-color);
-    border-left-color: var(--global-theme-color);
+    border-left-color: var(--global-accent-line-color);
     font-size: 0.875rem;
 
     &:hover {
       color: var(--global-hover-color);
-      border-left-color: var(--global-hover-color);
+      border-left-color: var(--global-accent-line-color);
     }
   }
 }
@@ -306,8 +306,8 @@ nav[data-toggle="toc"] {
 }
 
 .newsletter-form-button {
-  background: var(--global-theme-color);
-  color: var(--global-bg-color);
+  background: var(--global-accent-line-color);
+  color: var(--global-hover-text-color);
   display: flex;
   width: min-content;
   max-width: 200px;
@@ -327,8 +327,8 @@ nav[data-toggle="toc"] {
 }
 
 .newsletter-loading-button {
-  background: var(--global-theme-color);
-  color: var(--global-bg-color);
+  background: var(--global-accent-line-color);
+  color: var(--global-hover-text-color);
   display: none;
   width: min-content;
   max-width: 300px;
@@ -429,7 +429,7 @@ nav[data-toggle="toc"] {
 // Highlight search
 
 ::highlight(search) {
-  background-color: var(--global-theme-color);
+  background-color: var(--global-accent-line-color);
   color: var(--global-text-color);
 }
 

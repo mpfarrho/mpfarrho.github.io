@@ -190,7 +190,7 @@
       text-transform: uppercase;
       color: var(--global-theme-color);
       background-color: transparent;
-      border: 1px solid var(--global-theme-color);
+      border: 1px solid var(--global-chip-border-color);
       border-radius: 0.125rem;
       padding: 0.2rem 0.6rem;
       cursor: pointer;
@@ -383,8 +383,8 @@ ul.timeline li {
 }
 
 span.badge-toc {
-  color: var(--global-bg-color);
-  background-color: var(--global-theme-color);
+  color: var(--global-hover-text-color);
+  background-color: var(--global-accent-line-color);
   border-radius: 0.125rem;
   padding: 0.125rem 0.5rem 0.125rem 0.5rem;
   // 600 instead of 700: 700 is no longer loaded from Google Fonts

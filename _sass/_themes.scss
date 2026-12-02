@@ -14,6 +14,10 @@
   --global-theme-color: #3b5c7e;
   --global-hover-color: #3b5c7e;
   --global-hover-text-color: #{v.$white-color};
+  // lines and filled backgrounds (bars, rules, active fills); same as the accent in light
+  --global-accent-line-color: #3b5c7e;
+  // resting outline of accent-outlined chips (award, CV details)
+  --global-chip-border-color: #3b5c7e;
   --global-footer-bg-color: #ffffff;
   --global-footer-text-color: #5f6368;
   --global-footer-link-color: #5f6368;
@@ -80,14 +84,18 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  // Redesign palette (dark): true black (OLED) with neutral grays, same accent hue as light
+  // Redesign palette (dark): true black (OLED) with neutral grays. Matches the
+  // custom pages: text accents and hovers are white, the slate-navy accent only
+  // draws lines and filled backgrounds (which then carry white text)
   --global-bg-color: #000000;
   --global-code-bg-color: #0d0d0d;
   --global-text-color: #e6edf3;
   --global-text-color-light: #9198a1;
-  --global-theme-color: #86add0;
-  --global-hover-color: #86add0;
-  --global-hover-text-color: #000000;
+  --global-theme-color: #ffffff;
+  --global-hover-color: #ffffff;
+  --global-hover-text-color: #ffffff;
+  --global-accent-line-color: #2e4c68;
+  --global-chip-border-color: #21262d;
   --global-footer-bg-color: #000000;
   --global-footer-text-color: #9198a1;
   --global-footer-link-color: #9198a1;

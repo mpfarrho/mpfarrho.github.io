@@ -91,10 +91,10 @@
 
     &.active .page-link {
       color: #fff;
-      background-color: var(--global-theme-color);
+      background-color: var(--global-accent-line-color);
 
       &:hover {
-        background-color: var(--global-theme-color);
+        background-color: var(--global-accent-line-color);
       }
     }
   }
