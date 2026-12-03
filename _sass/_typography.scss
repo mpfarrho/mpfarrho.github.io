@@ -86,16 +86,15 @@ table {
 
 a,
 table.table a {
-  color: var(--global-text-color);
-  text-decoration: underline;
-  text-decoration-style: dashed;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  color: var(--global-link-color);
+  text-decoration: underline solid currentColor;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  border-radius: 2px;
 
   &:hover {
-    color: var(--global-text-color);
-    text-decoration: none;
-    opacity: 0.4;
+    color: var(--global-link-hover-color);
+    background: var(--global-link-marker-color);
   }
 
   &:hover:after :not(.nav-item.dropdown) {

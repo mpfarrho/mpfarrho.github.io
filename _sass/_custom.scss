@@ -42,6 +42,10 @@
   --accent: #3b5c7e;
   --accent-2: #6e94b8;
   --accent-ink: #3b5c7e; /* accent used as text/hover colour */
+  /* text links: colour (shared by text and underline), hover colour, hover marker */
+  --link: #3b5c7e;
+  --link-hover: #344f6d;
+  --link-marker: #c6daee;
   --serif: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
   --serif-text: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "IBM Plex Sans", system-ui, -apple-system, Segoe UI, sans-serif;
@@ -61,6 +65,9 @@ html[data-theme="dark"] {
   --accent: #2e4c68;
   --accent-2: #5e84a6;
   --accent-ink: #ffffff;
+  --link: #5e84a6;
+  --link-hover: #ffffff;
+  --link-marker: #274158;
 }
 
 /* ---------- base / reset ---------- */
@@ -91,11 +98,17 @@ body.project {
 :where(body.home, body.research, body.project) a {
   color: inherit;
   text-decoration: none;
+  border-radius: 0;
   opacity: 1;
 }
-/* al-folio's global a:hover fades every link to opacity .4 (and resets its
-   decoration/colour). Pin opacity so the per-context link, nav, profile and
-   pill hover styles below are authoritative across both pages. */
+/* al-folio's global a:hover adds the link colour and marker background; on
+   these pages only the content links below take them, controls keep theirs */
+:where(body.home, body.research, body.project) a:hover {
+  color: var(--global-text-color);
+  background: none;
+}
+/* pin opacity so no theme hover fade dims the per-context link, nav,
+   profile and pill hover styles below */
 body.home a:hover,
 body.home a:focus,
 body.research a:hover,
@@ -105,10 +118,10 @@ body.project a:focus {
   opacity: 1;
 }
 /* ---------- content links (shared scheme) ---------- */
-/* One affordance for every inline text link: accent colour plus a visible
-   accent underline. Hover fills the underline and tints the background,
-   matching the hover language of the entry rows and pills. Nav, TOC, pills,
-   profile chips and footer links keep their own control styles. */
+/* One affordance for every text link, visited or not: link colour for text
+   and a solid underline in the same colour. Hover switches both to the hover
+   colour over a marker-style background. Nav, TOC, pills and profile chips
+   keep their own control styles. */
 .lead a,
 .note a,
 .entry-main .org a,
@@ -116,18 +129,18 @@ body.project a:focus {
 .deflist .val a,
 .personal a,
 .colophon a,
+.foot-links a,
+.content-single .content a,
 body.project .block > p a,
 body.project .block li a {
-  color: var(--accent-ink);
-  text-decoration: underline;
-  text-decoration-style: dashed;
-  text-decoration-color: color-mix(in srgb, var(--accent) 50%, transparent);
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
+  color: var(--link);
+  text-decoration: underline solid currentColor;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
   border-radius: 2px;
   transition:
     background 0.15s,
-    text-decoration-color 0.15s;
+    color 0.15s;
 }
 .lead a:hover,
 .note a:hover,
@@ -136,10 +149,12 @@ body.project .block li a {
 .deflist .val a:hover,
 .personal a:hover,
 .colophon a:hover,
+.foot-links a:hover,
+.content-single .content a:hover,
 body.project .block > p a:hover,
 body.project .block li a:hover {
-  text-decoration-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  color: var(--link-hover);
+  background: var(--link-marker);
 }
 /* typography niceties: even out multi-line headings, avoid orphan words in
    prose (no-ops in browsers without text-wrap support) */
@@ -914,17 +929,10 @@ footer {
   flex-wrap: wrap;
   gap: 6px 16px;
 }
-/* footer links use the site accent colour (no dashed underline) and the body
-   link's hover background tint; the middot sets the legal-notice link apart
-   from the external profile links */
+/* footer links share the content-link style; the middot sets the
+   legal-notice link apart from the external profile links */
 .foot-links a {
   font-size: 13.5px;
-  color: var(--accent-ink);
-  border-radius: 2px;
-  transition: background 0.15s;
-}
-.foot-links a:hover {
-  background: color-mix(in srgb, var(--accent) 9%, transparent);
 }
 .foot-sep {
   font-size: 13.5px;
@@ -1175,46 +1183,10 @@ body.project .block h3 {
 }
 
 /* ---------- dark mode: slate-navy accent ---------- */
-/* On true black the slate-navy accent only works as a line, so dark mode
-   draws content-link underlines solid and thicker, thickens the thin accent
-   rules, and turns hovers white instead of tinting them with the accent. */
+/* On true black the slate-navy accent only works as a line or fill, so dark
+   mode thickens the thin accent rules and turns control hovers white instead
+   of tinting them with the accent. */
 html[data-theme="dark"] {
-  .lead a,
-  .note a,
-  .entry-main .org a,
-  .entry-stack .org a,
-  .deflist .val a,
-  .personal a,
-  .colophon a,
-  body.project .block > p a,
-  body.project .block li a {
-    color: var(--ink);
-    text-decoration-style: solid;
-    text-decoration-color: var(--accent);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
-  }
-  .lead a:hover,
-  .note a:hover,
-  .entry-main .org a:hover,
-  .entry-stack .org a:hover,
-  .deflist .val a:hover,
-  .personal a:hover,
-  .colophon a:hover,
-  body.project .block > p a:hover,
-  body.project .block li a:hover {
-    color: var(--accent-ink);
-    text-decoration-color: var(--accent-ink);
-    background: none;
-  }
-  .foot-links a {
-    color: var(--muted);
-    transition: color 0.15s;
-  }
-  .foot-links a:hover {
-    color: var(--accent-ink);
-    background: none;
-  }
   .profiles a:hover,
   a.pill:hover,
   .bib-copy:hover {
@@ -1253,6 +1225,9 @@ html[data-theme="dark"] {
     --accent: #3b5c7e;
     --accent-2: #6e94b8;
     --accent-ink: #3b5c7e;
+    --link: #3b5c7e;
+    --link-hover: #344f6d;
+    --link-marker: #c6daee;
   }
   .site-header,
   .sticky-stack,
