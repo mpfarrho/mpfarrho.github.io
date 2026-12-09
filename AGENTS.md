@@ -72,6 +72,18 @@ When modifying `_config.yml`, these **must be updated together**:
 | Liquid templates (`_includes/`, `_layouts/`)  | [liquid-templates.instructions.md](.github/instructions/liquid-templates.instructions.md)       |
 | JavaScript (`_scripts/`)                      | [javascript-scripts.instructions.md](.github/instructions/javascript-scripts.instructions.md)   |
 
+## Site-Specific Maintenance
+
+### Google Scholar Citations (Monthly Refresh)
+
+- When updating the website, check `metadata.last_updated` in `_data/citations.yml`.
+- If it is from an earlier month (`YYYY-MM`) than the current month, or if new entries were added to `_bibliography/papers.bib` without a `google_scholar_id`, run:
+  ```bash
+  python3 bin/update_scholar_citations.py --add-ids
+  ```
+  (use without `--add-ids` if no new papers were added) and include the updated `_data/citations.yml` (and any added IDs in `_bibliography/papers.bib`) in the update.
+- If Google Scholar returns a CAPTCHA page, leave `_data/citations.yml` unchanged and skip the refresh—do not retry or work around it.
+
 ## Common Issues
 
 For troubleshooting, see:
