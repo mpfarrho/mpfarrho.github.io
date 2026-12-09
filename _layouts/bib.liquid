@@ -25,7 +25,22 @@
     {%- endfor -%}
   </div>
   <div class="meta">
-    <span class="kind">{{ venue | strip }}</span>
+    <span class="kind">
+      {{- venue | strip -}}
+      {%- if entry.google_scholar_id -%}
+        {%- assign gs_key = site.data.socials.scholar_userid | append: ':' | append: entry.google_scholar_id -%}
+        {%- assign gs_cites = site.data.citations.papers[gs_key].citations | default: 0 -%}
+        {%- if gs_cites > 0 -%}
+          &nbsp;&middot;&nbsp;<a
+            href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user={{ site.data.socials.scholar_userid }}&citation_for_view={{ gs_key }}"
+            title="Google Scholar citations as of {{ site.data.citations.metadata.last_updated | date: '%-d %B %Y' }}"
+          >
+            {{- gs_cites }}
+            {% if gs_cites == 1 %}cite{% else %}cites{% endif -%}
+          </a>
+        {%- endif -%}
+      {%- endif -%}
+    </span>
     {%- if entry.type == 'unpublished' -%}
       {%- if entry.arxiv -%}
         <a class="pill" href="http://arxiv.org/abs/{{ entry.arxiv }}">wp</a>

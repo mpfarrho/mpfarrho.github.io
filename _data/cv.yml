@@ -64,7 +64,7 @@ sections:
           - label: "Other"
             val: 'Local organizing committee, Annual Meeting NOeG 2026 (CEU, Vienna); local organizing and scientific committee, <a href="https://sites.google.com/view/esobe2022salzburg">12th European Seminar on Bayesian Econometrics</a> (ESOBE, Salzburg), 2022; scientific committee, OeNB/SUERF Economic Conference 2025, 2026'
           - label: "Departmental"
-            val: "Analysis of student performance (PLUS); Job Market hiring committee (WU, 2023&ndash;2025); PhD program hiring committee (WU, 2024); QA teaching peer-evaluation; Key Fields of Expertise selection committee"
+            val: "Analysis of student performance (PLUS); Job Market hiring committee (WU, 2023&ndash;2026); PhD program hiring committee (WU, 2024); QA teaching peer-evaluation; Key Fields of Expertise selection committee"
       - type: sub
         text: "Referee"
       - type: deflist
