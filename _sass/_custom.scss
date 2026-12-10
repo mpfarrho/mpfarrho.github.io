@@ -831,10 +831,10 @@ section.block:last-child {
 .cv-rail .cv-rail-row {
   position: relative;
   margin-left: 0;
-  padding: 11px 6px 12px 4px;
+  padding: 11px 8px 12px 4px;
   border-left: 0;
   border-radius: 4px;
-  grid-template-columns: 1fr 15ch;
+  grid-template-columns: 1fr auto;
   gap: 2px 24px;
   align-items: center;
 }
