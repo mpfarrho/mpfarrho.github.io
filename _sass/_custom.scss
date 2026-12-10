@@ -746,14 +746,16 @@ section.block:last-child {
   background: color-mix(in srgb, var(--accent) 5%, transparent);
 }
 .entry-main .role,
-.entry-stack .role {
+.entry-stack .role,
+.cv-rail-row .role {
   font-family: var(--sans);
   font-weight: 400;
   font-size: 17px;
   color: var(--ink);
 }
 .entry-main .org,
-.entry-stack .org {
+.entry-stack .org,
+.cv-rail-row .org {
   display: block;
   color: var(--muted);
   font-size: 15.5px;
@@ -1388,6 +1390,7 @@ body.project .block h3 {
   }
   .entry-main .role,
   .entry-stack .role,
+  .cv-rail-row .role,
   .deflist .label,
   .pub .title {
     font-size: 17px;
@@ -1427,6 +1430,9 @@ body.project .block h3 {
   .entry-date {
     padding-top: 2px;
   }
+  .entry-stack .role.prev {
+    margin-top: 4px;
+  }
   .entry-stack .entry-date.prev {
     padding-left: 20px;
     margin-top: 0;
@@ -1442,8 +1448,19 @@ body.project .block h3 {
     max-width: 15ch;
     margin-top: 4px;
   }
+  /* full-width capsule + 16px input on phones prevents iOS Safari auto-zoom on tap */
+  .pub-filter-capsule.is-open {
+    width: 100%;
+    padding: 6px 13px;
+  }
   .pub-filter-input {
-    width: 145px;
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    font-size: 16px;
+  }
+  .pub-filter-clear {
+    padding: 2px 5px;
   }
   .pub {
     margin-left: 0;
