@@ -48,6 +48,8 @@
   --link-marker: #c6daee;
   --gs-bar: #c5d3e2;
   --gs-bar-hover: #3b5c7e;
+  --cv-bar-past: #b8c8d8;
+  --cv-bar-prev: #d3dde7;
   --serif: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
   --serif-text: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "IBM Plex Sans", system-ui, -apple-system, Segoe UI, sans-serif;
@@ -72,6 +74,8 @@ html[data-theme="dark"] {
   --link-marker: #274158;
   --gs-bar: #2a3d50;
   --gs-bar-hover: #8ab4dc;
+  --cv-bar-past: #3b556e;
+  --cv-bar-prev: #263849;
 }
 
 /* ---------- base / reset ---------- */
@@ -792,6 +796,93 @@ section.block:last-child {
   margin-top: -2px;
 }
 
+/* ---------- CV timeline rail + duration bars (#cv only) ---------- */
+.cv-rail {
+  position: relative;
+  padding-left: 20px;
+}
+.cv-rail::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 18px;
+  bottom: 22px;
+  width: 1px;
+  background: var(--rule);
+}
+.cv-rail .cv-rail-row {
+  position: relative;
+  margin-left: 0;
+  padding: 11px 6px 12px 4px;
+  border-left: 0;
+  border-radius: 4px;
+  grid-template-columns: 1fr 15ch;
+  gap: 2px 24px;
+  align-items: center;
+}
+.cv-rail .cv-rail-row:hover {
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+.cv-rail-node {
+  position: absolute;
+  left: -19.5px;
+  top: 18px;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1.5px solid var(--faint);
+  transition:
+    border-color 0.18s,
+    background 0.18s,
+    transform 0.18s;
+}
+.cv-rail-row.is-current .cv-rail-node {
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+}
+.cv-rail-row:hover .cv-rail-node {
+  border-color: var(--accent-ink);
+  transform: scale(1.18);
+}
+/* left-aligned inside a fixed 15ch (MM/YYYY–MM/YYYY) tabular column so every
+   start date and en-dash (–) lines up vertically across ongoing and past roles */
+.cv-rail .entry-date {
+  width: 15ch;
+  text-align: left;
+  padding-top: 0;
+  padding-right: 0;
+  font-variant-numeric: tabular-nums;
+}
+.cv-rail .entry-date.prev {
+  opacity: 0.82;
+}
+.cv-rail .entry-stack .org {
+  grid-column: 1;
+  margin-top: 1px;
+}
+.cv-span-track {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  background: var(--rule);
+  border-radius: 999px;
+}
+.cv-span-seg {
+  position: absolute;
+  top: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--cv-bar-past);
+  box-shadow: 0 0 0 1px var(--bg);
+}
+.cv-span-seg.is-prev {
+  background: var(--cv-bar-prev);
+}
+.cv-span-seg.is-current {
+  background: var(--accent-ink);
+}
+
 .deflist {
   margin: 0;
   padding: 0;
@@ -851,6 +942,101 @@ section.block:last-child {
 }
 
 /* ---------- publication entry (research) ---------- */
+.block-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.pub-filter-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition:
+    color 0.18s,
+    border-color 0.18s,
+    background 0.18s;
+}
+button.pub-filter-capsule:hover {
+  color: var(--accent-ink);
+  border-color: var(--accent-ink);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.pub-filter-capsule.is-open {
+  cursor: default;
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
+  padding: 5px 12px;
+}
+.pub-filter-icon {
+  width: 13px;
+  height: 13px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  flex-shrink: 0;
+}
+.pub-filter-input {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.25;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  outline: none;
+  width: 180px;
+}
+.pub-filter-input::placeholder {
+  color: var(--faint);
+}
+.pub-filter-count {
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+  padding-left: 7px;
+  border-left: 1px solid var(--rule);
+  white-space: nowrap;
+}
+.pub-filter-clear {
+  background: none;
+  border: 0;
+  color: var(--faint);
+  cursor: pointer;
+  line-height: 1;
+  font-size: 15px;
+  padding: 0 1px;
+  transition: color 0.15s;
+}
+.pub-filter-clear:hover {
+  color: var(--accent-ink);
+}
+.pub-filter-empty {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--faint);
+  margin: 8px 0 0;
+}
+::highlight(pub-filter) {
+  background-color: var(--link-marker);
+  color: var(--ink);
+}
+mark.pub-hl {
+  background: color-mix(in srgb, var(--link-marker) 75%, transparent);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1.5px;
+}
+
 .pub {
   position: relative;
   margin-left: -18px;
@@ -1245,6 +1431,20 @@ body.project .block h3 {
     padding-left: 20px;
     margin-top: 0;
   }
+  .cv-rail .cv-rail-row {
+    grid-template-columns: 1fr;
+    gap: 2px 16px;
+  }
+  .cv-rail .entry-date {
+    width: auto;
+  }
+  .cv-rail .cv-span-track {
+    max-width: 15ch;
+    margin-top: 4px;
+  }
+  .pub-filter-input {
+    width: 145px;
+  }
   .pub {
     margin-left: 0;
     padding-left: 14px;
@@ -1281,8 +1481,16 @@ body.project .block h3 {
 html[data-theme="dark"] {
   .profiles a:hover,
   a.pill:hover,
-  .bib-copy:hover {
+  .bib-copy:hover,
+  button.pub-filter-capsule:hover {
     background: none;
+  }
+  mark.pub-hl {
+    background: var(--link-marker);
+    color: #ffffff;
+  }
+  ::highlight(pub-filter) {
+    color: #ffffff;
   }
   ::selection {
     color: #ffffff;
@@ -1322,6 +1530,8 @@ html[data-theme="dark"] {
     --link-marker: #c6daee;
     --gs-bar: #c5d3e2;
     --gs-bar-hover: #3b5c7e;
+    --cv-bar-past: #b8c8d8;
+    --cv-bar-prev: #d3dde7;
   }
   .site-header,
   .sticky-stack,
@@ -1330,7 +1540,9 @@ html[data-theme="dark"] {
   .secnav,
   .hero-photo,
   .pill,
-  .bib-copy {
+  .bib-copy,
+  .pub-filter-capsule,
+  .cv-span-track {
     display: none;
   }
   body {

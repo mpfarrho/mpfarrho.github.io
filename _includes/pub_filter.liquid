@@ -1,0 +1,24 @@
+<button type="button" class="pub-filter-capsule" id="pubFilterOpen" aria-expanded="false" aria-controls="pubFilterBox">
+  <svg class="pub-filter-icon" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="11" cy="11" r="7" />
+    <path d="M20 20l-3.8-3.8" stroke-linecap="round" />
+  </svg>
+  <span>filter</span>
+</button>
+<div class="pub-filter-capsule is-open" id="pubFilterBox" hidden>
+  <svg class="pub-filter-icon" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="11" cy="11" r="7" />
+    <path d="M20 20l-3.8-3.8" stroke-linecap="round" />
+  </svg>
+  <input
+    id="pubFilterInput"
+    class="pub-filter-input"
+    type="text"
+    placeholder="author, journal, year&hellip;"
+    autocomplete="off"
+    spellcheck="false"
+    aria-label="Filter published papers"
+  >
+  <span id="pubFilterCount" class="pub-filter-count" hidden></span>
+  <button type="button" id="pubFilterClear" class="pub-filter-clear" aria-label="Clear and close filter">&times;</button>
+</div>

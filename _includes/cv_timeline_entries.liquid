@@ -1,0 +1,219 @@
+{%- comment -%}
+  Renders the `Curriculum vitae` (#cv) entries on the Home page with:
+  1. Left hairline rail + node (.is-current filled for ongoing roles ending in `&ndash;`).
+  2. Fixed 15ch tabular-mono date column so every start date and en-dash (`–`) aligns
+     vertically across ongoing (`10/2026–`) and concluded (`09/2023–09/2026`) roles.
+  3. Proportional segmented tenure bar aligned opposite the institution (.org) row,
+     computed automatically at build time from the MM/YYYY date strings in _data/cv.yml.
+     Note: Liquid 4 parses leading-zero strings ("08", "09") as octal in Integer(), so
+     leading zeros are stripped from MM before arithmetic.
+{%- endcomment -%}
+{%- assign now_y = site.time | date: '%Y' | plus: 0 -%}
+{%- assign now_m = site.time | date: '%-m' | plus: 0 -%}
+{%- assign now_total = now_y | times: 12 | plus: now_m -%}
+{%- assign min_m = 999999 -%}
+{%- assign max_m = 0 -%}
+
+{%- for b in include.blocks -%}
+  {%- if b.type == 'entry' -%}
+    {%- if b.roles -%}
+      {%- for r in b.roles -%}
+        {%- assign parts = r.date | split: '&ndash;' -%}
+        {%- assign s_my = parts[0] | strip | split: '/' -%}
+        {%- if s_my.size == 2 -%}
+          {%- assign mf = s_my[0] | slice: 0, 1 -%}
+          {%- if mf == '0' -%}
+            {%- assign sm_num = s_my[0] | slice: 1, 1 | plus: 0 -%}
+          {%- else -%}
+            {%- assign sm_num = s_my[0] | plus: 0 -%}
+          {%- endif -%}
+          {%- assign sm = s_my[1] | times: 12 | plus: sm_num | minus: 1 -%}
+        {%- else -%}
+          {%- assign sm = s_my[0] | times: 12 -%}
+        {%- endif -%}
+        {%- assign after_dash = parts[1] | strip -%}
+        {%- if r.date contains '&ndash;' and after_dash == '' -%}
+          {%- assign em = now_total -%}
+          {%- assign min_end = sm | plus: 6 -%}
+          {%- if em < min_end -%}{%- assign em = min_end -%}{%- endif -%}
+        {%- elsif parts.size > 1 -%}
+          {%- assign e_my = after_dash | split: '/' -%}
+          {%- if e_my.size == 2 -%}
+            {%- assign ef = e_my[0] | slice: 0, 1 -%}
+            {%- if ef == '0' -%}
+              {%- assign em_num = e_my[0] | slice: 1, 1 | plus: 0 -%}
+            {%- else -%}
+              {%- assign em_num = e_my[0] | plus: 0 -%}
+            {%- endif -%}
+            {%- assign em = e_my[1] | times: 12 | plus: em_num -%}
+          {%- else -%}
+            {%- assign em = e_my[0] | times: 12 | plus: 12 -%}
+          {%- endif -%}
+        {%- else -%}
+          {%- assign em = sm | plus: 1 -%}
+        {%- endif -%}
+        {%- if sm < min_m -%}{%- assign min_m = sm -%}{%- endif -%}
+        {%- if em > max_m -%}{%- assign max_m = em -%}{%- endif -%}
+      {%- endfor -%}
+    {%- else -%}
+      {%- assign parts = b.date | split: '&ndash;' -%}
+      {%- assign s_my = parts[0] | strip | split: '/' -%}
+      {%- if s_my.size == 2 -%}
+        {%- assign mf = s_my[0] | slice: 0, 1 -%}
+        {%- if mf == '0' -%}{%- assign sm_num = s_my[0] | slice: 1, 1 | plus: 0 -%}{%- else -%}{%- assign sm_num = s_my[0] | plus: 0 -%}{%- endif -%}
+        {%- assign sm = s_my[1] | times: 12 | plus: sm_num | minus: 1 -%}
+      {%- else -%}
+        {%- assign sm = s_my[0] | times: 12 -%}
+      {%- endif -%}
+      {%- assign after_dash = parts[1] | strip -%}
+      {%- if b.date contains '&ndash;' and after_dash == '' -%}
+        {%- assign em = now_total -%}
+        {%- assign min_end = sm | plus: 6 -%}
+        {%- if em < min_end -%}{%- assign em = min_end -%}{%- endif -%}
+      {%- elsif parts.size > 1 -%}
+        {%- assign e_my = after_dash | split: '/' -%}
+        {%- if e_my.size == 2 -%}
+          {%- assign ef = e_my[0] | slice: 0, 1 -%}
+          {%- if ef == '0' -%}
+            {%- assign em_num = e_my[0] | slice: 1, 1 | plus: 0 -%}
+          {%- else -%}
+            {%- assign em_num = e_my[0] | plus: 0 -%}
+          {%- endif -%}
+          {%- assign em = e_my[1] | times: 12 | plus: em_num -%}
+        {%- else -%}
+          {%- assign em = e_my[0] | times: 12 | plus: 12 -%}
+        {%- endif -%}
+      {%- else -%}
+        {%- assign em = sm | plus: 1 -%}
+      {%- endif -%}
+      {%- if sm < min_m -%}{%- assign min_m = sm -%}{%- endif -%}
+      {%- if em > max_m -%}{%- assign max_m = em -%}{%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- assign min_m = min_m | minus: 1 -%}
+{%- assign span_m = max_m | minus: min_m -%}
+{%- if span_m < 1 -%}{%- assign span_m = 1 -%}{%- endif -%}
+
+<div class="cv-rail">
+  {%- for b in include.blocks -%}
+    {%- if b.type == 'entry' -%}
+      {%- if b.roles -%}
+        {%- assign first_parts = b.roles[0].date | split: '&ndash;' -%}
+        {%- assign first_after = first_parts[1] | strip -%}
+        {%- assign entry_current = false -%}
+        {%- if b.roles[0].date contains '&ndash;' and first_after == '' -%}
+          {%- assign entry_current = true -%}
+        {%- endif -%}
+        <div class="entry entry-stack cv-rail-row{% if entry_current %} is-current{% endif %}">
+          <span class="cv-rail-node" aria-hidden="true"></span>
+          {%- for r in b.roles -%}
+            <span class="role{% unless forloop.first %} prev{% endunless %}">{{ r.role }}</span>
+            <div class="entry-date{% unless forloop.first %} prev{% endunless %}">{{ r.date }}</div>
+          {%- endfor -%}
+          <span class="org">{{ b.org }}</span>
+          <div class="cv-span-track" aria-hidden="true">
+            {%- for r in b.roles -%}
+              {%- assign parts = r.date | split: '&ndash;' -%}
+              {%- assign s_my = parts[0] | strip | split: '/' -%}
+              {%- if s_my.size == 2 -%}
+                {%- assign mf = s_my[0] | slice: 0, 1 -%}
+                {%- if mf == '0' -%}
+                  {%- assign sm_num = s_my[0] | slice: 1, 1 | plus: 0 -%}
+                {%- else -%}
+                  {%- assign sm_num = s_my[0] | plus: 0 -%}
+                {%- endif -%}
+                {%- assign sm = s_my[1] | times: 12 | plus: sm_num | minus: 1 -%}
+              {%- else -%}
+                {%- assign sm = s_my[0] | times: 12 -%}
+              {%- endif -%}
+              {%- assign after_dash = parts[1] | strip -%}
+              {%- assign r_curr = false -%}
+              {%- if r.date contains '&ndash;' and after_dash == '' -%}
+                {%- assign r_curr = true -%}
+                {%- assign em = now_total -%}
+                {%- assign min_end = sm | plus: 6 -%}
+                {%- if em < min_end -%}{%- assign em = min_end -%}{%- endif -%}
+              {%- elsif parts.size > 1 -%}
+                {%- assign e_my = after_dash | split: '/' -%}
+                {%- if e_my.size == 2 -%}
+                  {%- assign ef = e_my[0] | slice: 0, 1 -%}
+                  {%- if ef == '0' -%}
+                    {%- assign em_num = e_my[0] | slice: 1, 1 | plus: 0 -%}
+                  {%- else -%}
+                    {%- assign em_num = e_my[0] | plus: 0 -%}
+                  {%- endif -%}
+                  {%- assign em = e_my[1] | times: 12 | plus: em_num -%}
+                {%- else -%}
+                  {%- assign em = e_my[0] | times: 12 | plus: 12 -%}
+                {%- endif -%}
+              {%- else -%}
+                {%- assign em = sm | plus: 1 -%}
+              {%- endif -%}
+              {%- assign left_pct = sm | minus: min_m | times: 100.0 | divided_by: span_m -%}
+              {%- assign width_pct = em | minus: sm | times: 100.0 | divided_by: span_m -%}
+              {%- if width_pct < 3.5 -%}{%- assign width_pct = 3.5 -%}{%- endif -%}
+              <span
+                class="cv-span-seg{% if r_curr %} is-current{% elsif forloop.first == false %} is-prev{% endif %}"
+                style="left: {{ left_pct | round: 1 }}%; width: {{ width_pct | round: 1 }}%"
+              ></span>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- else -%}
+        {%- assign parts = b.date | split: '&ndash;' -%}
+        {%- assign s_my = parts[0] | strip | split: '/' -%}
+        {%- if s_my.size == 2 -%}
+          {%- assign mf = s_my[0] | slice: 0, 1 -%}
+          {%- if mf == '0' -%}
+            {%- assign sm_num = s_my[0] | slice: 1, 1 | plus: 0 -%}
+          {%- else -%}
+            {%- assign sm_num = s_my[0] | plus: 0 -%}
+          {%- endif -%}
+          {%- assign sm = s_my[1] | times: 12 | plus: sm_num | minus: 1 -%}
+        {%- else -%}
+          {%- assign sm = s_my[0] | times: 12 -%}
+        {%- endif -%}
+        {%- assign after_dash = parts[1] | strip -%}
+        {%- assign entry_current = false -%}
+        {%- if b.date contains '&ndash;' and after_dash == '' -%}
+          {%- assign entry_current = true -%}
+          {%- assign em = now_total -%}
+          {%- assign min_end = sm | plus: 6 -%}
+          {%- if em < min_end -%}{%- assign em = min_end -%}{%- endif -%}
+        {%- elsif parts.size > 1 -%}
+          {%- assign e_my = after_dash | split: '/' -%}
+          {%- if e_my.size == 2 -%}
+            {%- assign ef = e_my[0] | slice: 0, 1 -%}
+            {%- if ef == '0' -%}
+              {%- assign em_num = e_my[0] | slice: 1, 1 | plus: 0 -%}
+            {%- else -%}
+              {%- assign em_num = e_my[0] | plus: 0 -%}
+            {%- endif -%}
+            {%- assign em = e_my[1] | times: 12 | plus: em_num -%}
+          {%- else -%}
+            {%- assign em = e_my[0] | times: 12 | plus: 12 -%}
+          {%- endif -%}
+        {%- else -%}
+          {%- assign em = sm | plus: 1 -%}
+        {%- endif -%}
+        {%- assign left_pct = sm | minus: min_m | times: 100.0 | divided_by: span_m -%}
+        {%- assign width_pct = em | minus: sm | times: 100.0 | divided_by: span_m -%}
+        {%- if width_pct < 4.0 -%}{%- assign width_pct = 4.0 -%}{%- endif -%}
+        <div class="entry cv-rail-row{% if entry_current %} is-current{% endif %}">
+          <span class="cv-rail-node" aria-hidden="true"></span>
+          <span class="role">{{ b.role }}</span>
+          <div class="entry-date">{{ b.date }}</div>
+          <span class="org">{{ b.org }}</span>
+          <div class="cv-span-track" aria-hidden="true">
+            <span
+              class="cv-span-seg{% if entry_current %} is-current{% endif %}"
+              style="left: {{ left_pct | round: 1 }}%; width: {{ width_pct | round: 1 }}%"
+            ></span>
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+</div>

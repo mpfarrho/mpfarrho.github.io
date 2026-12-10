@@ -16,7 +16,13 @@
 {{ entry.note }}{% if entry.year %} &middot; {{ entry.year }}{% endif %}
 {%- endif -%}
 {%- endcapture -%}
-<div class="pub" id="{{ entry.key }}">
+<div
+  class="pub"
+  id="{{ entry.key }}"
+  {% if entry.abbr %}
+    data-abbr="{{ entry.abbr | escape }}"
+  {% endif %}
+>
   <span class="title">{{ entry.title }}</span>
   <div class="authors">
     {%- for author in entry.author_array -%}

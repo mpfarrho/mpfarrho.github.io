@@ -87,44 +87,48 @@
             <section class="block" id="{{ s.id }}">
               <h2>{{ s.title }}</h2>
               <div class="block-rule"></div>
-              {% for b in s.blocks %}
-                {% case b.type %}
-                  {% when 'entry' %}
-                    {% if b.roles %}
-                      <div class="entry entry-stack">
-                        {% for r in b.roles %}
-                          <span class="role{% unless forloop.first %} prev{% endunless %}">{{ r.role }}</span>
-                          <div class="entry-date{% unless forloop.first %} prev{% endunless %}">{{ r.date }}</div>
+              {% if s.id == 'cv' %}
+                {% include cv_timeline_entries.liquid blocks=s.blocks %}
+              {% else %}
+                {% for b in s.blocks %}
+                  {% case b.type %}
+                    {% when 'entry' %}
+                      {% if b.roles %}
+                        <div class="entry entry-stack">
+                          {% for r in b.roles %}
+                            <span class="role{% unless forloop.first %} prev{% endunless %}">{{ r.role }}</span>
+                            <div class="entry-date{% unless forloop.first %} prev{% endunless %}">{{ r.date }}</div>
+                          {% endfor %}
+                          <span class="org">{{ b.org }}</span>
+                        </div>
+                      {% else %}
+                        <div class="entry">
+                          <div class="entry-main">
+                            <span class="role">{{ b.role }}</span><span class="org">{{ b.org }}</span>
+                          </div>
+                          <div class="entry-date">{{ b.date }}</div>
+                        </div>
+                      {% endif %}
+                    {% when 'sub' %}
+                      <div class="sub">{{ b.text }}</div>
+                    {% when 'deflist' %}
+                      <dl class="deflist">
+                        {% for r in b.rows %}
+                          <div class="row">
+                            <div class="label">{{ r.label }}</div>
+                            <div class="val">{{ r.val }}</div>
+                          </div>
                         {% endfor %}
-                        <span class="org">{{ b.org }}</span>
+                      </dl>
+                    {% when 'personal' %}
+                      <div class="personal">
+                        <p>
+                          <span class="k">{{ b.k }}</span>{{ b.text }}
+                        </p>
                       </div>
-                    {% else %}
-                      <div class="entry">
-                        <div class="entry-main">
-                          <span class="role">{{ b.role }}</span><span class="org">{{ b.org }}</span>
-                        </div>
-                        <div class="entry-date">{{ b.date }}</div>
-                      </div>
-                    {% endif %}
-                  {% when 'sub' %}
-                    <div class="sub">{{ b.text }}</div>
-                  {% when 'deflist' %}
-                    <dl class="deflist">
-                      {% for r in b.rows %}
-                        <div class="row">
-                          <div class="label">{{ r.label }}</div>
-                          <div class="val">{{ r.val }}</div>
-                        </div>
-                      {% endfor %}
-                    </dl>
-                  {% when 'personal' %}
-                    <div class="personal">
-                      <p>
-                        <span class="k">{{ b.k }}</span>{{ b.text }}
-                      </p>
-                    </div>
-                {% endcase %}
-              {% endfor %}
+                  {% endcase %}
+                {% endfor %}
+              {% endif %}
             </section>
           {% endfor %}
         </div>
