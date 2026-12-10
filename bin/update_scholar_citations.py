@@ -6,12 +6,13 @@ Usage (from the repository root):
     python3 bin/update_scholar_citations.py --add-ids  # also add google_scholar_id to new bib entries
 
 Reads `scholar_userid` from _data/socials.yml and scrapes the public Google Scholar
-profile 100 entries per page into _data/citations.yml. Each entry in
-_bibliography/papers.bib carries `google_scholar_id = {<paper id>}`; _layouts/bib.liquid
-looks up the count under `<user id>:<paper id>`. New bib entries without an ID are
-matched to the profile by normalized title (exact, then close matches); unmatched
-entries are listed and simply show no count. If Scholar returns a CAPTCHA page, the
-script exits without modifying any files.
+profile (summary indices, annual citation histogram, and 100 entries per page) into
+_data/citations.yml. Each entry in _bibliography/papers.bib carries
+`google_scholar_id = {<paper id>}`; _layouts/bib.liquid looks up the count under
+`<user id>:<paper id>`. New bib entries without an ID are matched to the profile by
+normalized title (exact, then close matches); unmatched entries are listed and simply
+show no count. If Scholar returns a CAPTCHA page, the script exits without modifying
+any files.
 """
 
 import datetime
@@ -39,7 +40,34 @@ def norm(s: str) -> str:
     return re.sub(r"[^a-z0-9]", "", s.lower())
 
 
-def fetch_profile(user: str) -> list[dict]:
+def parse_summary(page: str) -> dict:
+    """Parse profile-wide totals (citations, h-index, i10-index) and annual histogram."""
+    summary: dict = {}
+    stats = re.findall(r'<td class="gsc_rsb_std">(\d+)</td>', page)
+    if len(stats) >= 5:
+        summary["total_citations"] = int(stats[0])
+        summary["h_index"] = int(stats[2])
+        summary["i10_index"] = int(stats[4])
+
+    years = re.findall(r'<span class="gsc_g_t"[^>]*>(\d{4})</span>', page)
+    if years:
+        counts = {y: 0 for y in years}
+        bars = re.findall(
+            r'(<a[^>]*class="gsc_g_a"[^>]*>)<span class="gsc_g_al">(\d+)</span>', page
+        )
+        n_years = len(years)
+        for a_tag, c_str in bars:
+            z_match = re.search(r"z-index\s*:\s*(\d+)", a_tag)
+            if z_match:
+                idx = n_years - int(z_match.group(1))
+                if 0 <= idx < n_years:
+                    counts[years[idx]] = int(c_str)
+        summary["by_year"] = [{"year": y, "citations": counts[y]} for y in years]
+    return summary
+
+
+def fetch_profile(user: str) -> tuple[dict, list[dict]]:
+    summary: dict = {}
     rows = []
     for start in range(0, 1000, 100):
         url = f"https://scholar.google.com/citations?user={user}&hl=en&cstart={start}&pagesize=100"
@@ -48,6 +76,8 @@ def fetch_profile(user: str) -> list[dict]:
         ).stdout
         if re.search(r"captcha|unusual traffic", page, re.I):
             sys.exit("Google Scholar returned a CAPTCHA page; nothing changed. Try again later.")
+        if start == 0:
+            summary = parse_summary(page)
         found = 0
         for tr in re.findall(r'<tr class="gsc_a_tr">(.*?)</tr>', page, re.S):
             m = re.search(r'citation_for_view=([^"&]+)"[^>]*class="gsc_a_at">(.*?)</a>', tr)
@@ -67,7 +97,7 @@ def fetch_profile(user: str) -> list[dict]:
         if found < 100:
             break
         time.sleep(4)
-    return rows
+    return summary, rows
 
 
 def yq(s: str) -> str:
@@ -81,17 +111,28 @@ def main() -> None:
         sys.exit(f"No scholar_userid found in {SOCIALS}.")
     user = m_user.group(1)
 
-    rows = fetch_profile(user)
+    summary, rows = fetch_profile(user)
     if not rows:
         sys.exit("No publications parsed from the Scholar profile; nothing changed.")
 
     today = datetime.date.today().isoformat()
+    total_cites = summary.get("total_citations", sum(r["cites"] for r in rows))
     lines = [
         "# Google Scholar citation counts, written by bin/update_scholar_citations.py.",
         "metadata:",
         f"  last_updated: {yq(today)}",
-        "papers:",
+        f"  total_citations: {total_cites}",
     ]
+    if "h_index" in summary:
+        lines.append(f"  h_index: {summary['h_index']}")
+    if "i10_index" in summary:
+        lines.append(f"  i10_index: {summary['i10_index']}")
+    if summary.get("by_year"):
+        lines.append("  by_year:")
+        for item in summary["by_year"]:
+            lines.append(f"    - year: {yq(item['year'])}")
+            lines.append(f"      citations: {item['citations']}")
+    lines.append("papers:")
     for r in sorted(rows, key=lambda r: r["id"]):
         lines += [
             f"  {yq(r['id'])}:",
@@ -101,7 +142,8 @@ def main() -> None:
         ]
     with open(OUT, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
-    print(f"{OUT}: {len(rows)} papers, {sum(r['cites'] for r in rows)} citations, as of {today}")
+    h_str = f", h-index {summary['h_index']}" if "h_index" in summary else ""
+    print(f"{OUT}: {len(rows)} papers, {total_cites} citations{h_str}, as of {today}")
 
     with open(BIB, encoding="utf-8") as f:
         bib = f.read()

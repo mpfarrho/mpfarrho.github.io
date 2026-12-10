@@ -46,6 +46,8 @@
   --link: #3b5c7e;
   --link-hover: #344f6d;
   --link-marker: #c6daee;
+  --gs-bar: #c5d3e2;
+  --gs-bar-hover: #3b5c7e;
   --serif: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
   --serif-text: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "IBM Plex Sans", system-ui, -apple-system, Segoe UI, sans-serif;
@@ -68,6 +70,8 @@ html[data-theme="dark"] {
   --link: #5e84a6;
   --link-hover: #ffffff;
   --link-marker: #274158;
+  --gs-bar: #2a3d50;
+  --gs-bar-hover: #8ab4dc;
 }
 
 /* ---------- base / reset ---------- */
@@ -445,6 +449,81 @@ html[data-theme="dark"] .hero-photo img.only-dark {
    below like the photo strip they were designed for */
 .page-head .profiles {
   margin: 0;
+}
+/* merged Google Scholar profile pill: Academicons mark + annual spark-bars
+   (with per-bar hover tooltips) + total citations and h-index */
+.profiles a.gs-profile {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  position: relative;
+}
+.gs-profile .ai-google-scholar {
+  font-size: 15px;
+  line-height: 1;
+}
+.gs-profile .gs-divider {
+  width: 1px;
+  height: 14px;
+  background: var(--rule);
+  flex-shrink: 0;
+}
+.gs-profile .gs-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  height: 16px;
+  gap: 2.5px;
+}
+.gs-profile .gs-bar {
+  width: 5px;
+  height: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+}
+.gs-profile .gs-bar-fill {
+  width: 100%;
+  background: var(--gs-bar);
+  border-radius: 1.5px 1.5px 0 0;
+  transition: background 0.12s;
+}
+.gs-profile .gs-bar:hover .gs-bar-fill {
+  background: var(--gs-bar-hover);
+}
+.gs-profile .gs-readout {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.gs-profile .gs-tip {
+  position: absolute;
+  bottom: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.2;
+  padding: 3px 7px;
+  border-radius: 5px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s;
+  z-index: 20;
+}
+.gs-profile .gs-tip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 4px solid transparent;
+  border-top-color: var(--ink);
+}
+.gs-profile .gs-bar:hover .gs-tip {
+  opacity: 1;
 }
 
 /* ---------- body split ---------- */
@@ -1241,6 +1320,8 @@ html[data-theme="dark"] {
     --link: #3b5c7e;
     --link-hover: #344f6d;
     --link-marker: #c6daee;
+    --gs-bar: #c5d3e2;
+    --gs-bar-hover: #3b5c7e;
   }
   .site-header,
   .sticky-stack,

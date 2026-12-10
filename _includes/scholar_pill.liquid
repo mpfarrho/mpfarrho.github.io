@@ -1,0 +1,41 @@
+{%- assign gs_meta = site.data.citations.metadata -%}
+{%- if gs_meta.total_citations -%}
+  {%- assign gs_max = 1 -%}
+  {%- for y in gs_meta.by_year -%}
+    {%- if y.citations > gs_max -%}
+      {%- assign gs_max = y.citations -%}
+    {%- endif -%}
+  {%- endfor -%}
+  <a
+    class="gs-profile"
+    href="https://scholar.google.at/citations?user={{ site.data.socials.scholar_userid }}"
+    aria-label="Google Scholar ({{ gs_meta.total_citations }} citations{% if gs_meta.h_index %}, h-index {{ gs_meta.h_index }}{% endif %})"
+  >
+    <i class="ai ai-google-scholar" aria-hidden="true"></i>
+    {%- if gs_meta.by_year -%}
+      <span class="gs-divider" aria-hidden="true"></span>
+      <span class="gs-bars" aria-hidden="true">
+        {%- for y in gs_meta.by_year -%}
+          {%- assign bar_h = y.citations | times: 16 | divided_by: gs_max -%}
+          {%- if bar_h < 2 -%}
+            {%- assign bar_h = 2 -%}
+          {%- endif -%}
+          <span class="gs-bar">
+            <span class="gs-tip">
+              {{- y.year }}&nbsp;&middot;&nbsp;{{ y.citations }}
+              {% if y.citations == 1 %}cite{% else %}cites{% endif -%}
+            </span>
+            <span class="gs-bar-fill" style="height: {{ bar_h }}px"></span>
+          </span>
+        {%- endfor -%}
+      </span>
+    {%- endif -%}
+    <span class="gs-readout">
+      {{- gs_meta.total_citations }}
+      {% if gs_meta.total_citations == 1 %}cite{% else %}cites{% endif -%}
+      {%- if gs_meta.h_index %} &middot; h {{ gs_meta.h_index }}{% endif -%}
+    </span>
+  </a>
+{%- else -%}
+  <a href="https://scholar.google.at/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar</a>
+{%- endif -%}

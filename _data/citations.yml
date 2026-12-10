@@ -1,6 +1,26 @@
 # Google Scholar citation counts, written by bin/update_scholar_citations.py.
 metadata:
-  last_updated: '2026-12-09'
+  last_updated: '2026-12-10'
+  total_citations: 988
+  h_index: 16
+  i10_index: 25
+  by_year:
+    - year: '2019'
+      citations: 6
+    - year: '2020'
+      citations: 14
+    - year: '2021'
+      citations: 66
+    - year: '2022'
+      citations: 87
+    - year: '2023'
+      citations: 118
+    - year: '2024'
+      citations: 199
+    - year: '2025'
+      citations: 206
+    - year: '2026'
+      citations: 262
 papers:
   'ymlNJ_UAAAAJ:0EnyYjriUFMC':
     title: 'Forecasts with Bayesian vector autoregressions under real time conditions'

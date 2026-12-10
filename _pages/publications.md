@@ -25,7 +25,7 @@ sections:
 ---
 
 <nav class="profiles" aria-label="Research profiles">
-  <a href="https://scholar.google.at/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar</a>
+  {% include scholar_pill.liquid %}
   <a href="https://www.semanticscholar.org/author/{{ site.data.socials.semanticscholar_id }}">Semantic Scholar</a>
   <a href="https://arxiv.org/a/{{ site.data.socials.arxiv_id }}">arXiv</a>
   <a href="{{ site.data.socials.repec.url }}">{{ site.data.socials.repec.title }}</a>
