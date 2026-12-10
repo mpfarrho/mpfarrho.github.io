@@ -134,7 +134,8 @@ body.project a:focus {
 .note a,
 .entry-main .org a,
 .entry-stack .org a,
-.deflist .val a,
+.cv-rail-row .org a,
+.deflist .val a:not(.pill),
 .personal a,
 .colophon a,
 .foot-links a,
@@ -154,7 +155,8 @@ body.project .block li a {
 .note a:hover,
 .entry-main .org a:hover,
 .entry-stack .org a:hover,
-.deflist .val a:hover,
+.cv-rail-row .org a:hover,
+.deflist .val a:not(.pill):hover,
 .personal a:hover,
 .colophon a:hover,
 .foot-links a:hover,
@@ -901,6 +903,34 @@ section.block:last-child {
 .cv-span-seg.is-current {
   background: var(--accent-ink);
 }
+.role-note {
+  color: var(--faint);
+  font-size: 0.92em;
+}
+.cv-thesis {
+  grid-column: 1;
+  font-family: var(--serif-text);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--faint);
+  line-height: 1.48;
+  margin-top: 1px;
+}
+.grant-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--faint);
+  letter-spacing: -0.01em;
+}
+.grant-sum {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
 
 .deflist {
   margin: 0;
@@ -934,6 +964,38 @@ section.block:last-child {
   color: var(--muted);
   font-size: 15.5px;
   line-height: 1.62;
+}
+.deflist-items {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 2px;
+}
+.deflist-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 18px;
+}
+.deflist-item-main {
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.55;
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.deflist-item-main .pill {
+  margin-left: 6px;
+}
+.deflist-item-meta {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--faint);
+  letter-spacing: -0.01em;
+  margin-left: auto;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 .personal {
   margin-top: 10px;

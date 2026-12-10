@@ -224,6 +224,9 @@
               style="left: {{ left_pct | round: 1 }}%; width: {{ width_pct | round: 1 }}%"
             ></span>
           </div>
+          {%- if b.thesis -%}
+            <span class="cv-thesis">{{ b.thesis }}</span>
+          {%- endif -%}
         </div>
       {%- endif -%}
     {%- endif -%}

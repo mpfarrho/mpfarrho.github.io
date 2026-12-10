@@ -104,7 +104,22 @@
                       {% else %}
                         <div class="entry">
                           <div class="entry-main">
-                            <span class="role">{{ b.role }}</span><span class="org">{{ b.org }}</span>
+                            <span class="role">{{ b.role }}</span>
+                            {%- if b.amount -%}
+                              <span class="grant-meta">
+                                <span class="grant-sum">{{ b.amount }}</span>
+                                {%- if b.org %} &middot; {{ b.org }}{% endif -%}
+                                {%- if b.pill_url %}
+                                  {%- if b.pill_url contains '://' -%}
+                                    <a class="pill" href="{{ b.pill_url }}">{{ b.pill_label }}</a>
+                                  {%- else -%}
+                                    <a class="pill" href="{{ b.pill_url | relative_url }}">{{ b.pill_label }}</a>
+                                  {%- endif -%}
+                                {%- endif -%}
+                              </span>
+                            {%- else -%}
+                              <span class="org">{{ b.org }}</span>
+                            {%- endif -%}
                           </div>
                           <div class="entry-date">{{ b.date }}</div>
                         </div>
@@ -116,7 +131,25 @@
                         {% for r in b.rows %}
                           <div class="row">
                             <div class="label">{{ r.label }}</div>
-                            <div class="val">{{ r.val }}</div>
+                            {% if r.items %}
+                              <div class="val deflist-items">
+                                {% for it in r.items %}
+                                  <div class="deflist-item">
+                                    <span class="deflist-item-main">
+                                      {{- it.text -}}
+                                      {%- if it.pill_url %}
+                                        <a class="pill" href="{{ it.pill_url }}">{{ it.pill_label }}</a>
+                                      {%- endif -%}
+                                    </span>
+                                    {% if it.meta %}
+                                      <span class="deflist-item-meta">{{ it.meta }}</span>
+                                    {% endif %}
+                                  </div>
+                                {% endfor %}
+                              </div>
+                            {% else %}
+                              <div class="val">{{ r.val }}</div>
+                            {% endif %}
                           </div>
                         {% endfor %}
                       </dl>

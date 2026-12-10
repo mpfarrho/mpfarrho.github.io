@@ -3,9 +3,12 @@
 # label), title (h2), and an ordered list of typed blocks:
 #   - type: entry    -> role / org / date ledger row (.entry); give `roles:`
 #                       (a list of role/date pairs) instead of role/date to
-#                       stack several titles at one org (e.g. a promotion)
+#                       stack several titles at one org (e.g. a promotion);
+#                       optional `thesis:` adds an italic subtitle line (#education);
+#                       optional `amount:` + `pill_label:`/`pill_url:` formats a grant
 #   - type: sub      -> serif-italic subheading (.sub)
-#   - type: deflist  -> label/value rows (.deflist), one <dl> per block
+#   - type: deflist  -> label/value rows (.deflist), one <dl> per block; each row
+#                       takes either `val:` (prose) or `items:` (text/meta/pill list)
 #   - type: personal -> the "Off the clock" box (.personal)
 # Values may contain inline HTML (links, entities); they are emitted raw.
 
@@ -41,6 +44,29 @@ sections:
             date: "11/2018&ndash;09/2019"
         org: "Department of Economics, University of Salzburg"
 
+  - id: education
+    nav: Education
+    title: Education
+    blocks:
+      - type: entry
+        role: 'Venia Docendi <span class="role-note">(habilitation, Economics)</span>'
+        org: "University of Salzburg"
+        thesis: "Structural and predictive inference with parametric and nonparametric models in economics"
+        date: "01/2023"
+      - type: entry
+        role: "Ph.D., Economics"
+        org: "WU Vienna"
+        thesis: "Bayesian inference in high-dimensional multivariate time series models with applications in macroeconomics and finance"
+        date: "09/2019"
+      - type: entry
+        role: "M.Sc., Economics"
+        org: "WU Vienna"
+        date: "06/2018"
+      - type: entry
+        role: "B.Sc."
+        org: "WU Vienna, Business, Economics and Social Sciences"
+        date: "07/2016"
+
   - id: activities
     nav: Activities
     title: Activities
@@ -57,14 +83,30 @@ sections:
         role: "General Secretary"
         org: 'Austrian Economic Association (<a href="https://www.noeg.ac.at">NOeG</a>)'
         date: "2025&ndash;2026"
+      - type: sub
+        text: "Service &amp; memberships"
       - type: deflist
         rows:
           - label: "Memberships"
             val: "American Economic Association (AEA), Austrian Economic Association (NOeG), Euro Area Business Cycle Network (EABCN), European Economic Association (EEA), Econometric Society (ES), International Society for Bayesian Analysis (ISBA)"
           - label: "Other"
-            val: 'Local organizing committee, Annual Meeting NOeG 2026 (CEU, Vienna); local organizing and scientific committee, <a href="https://sites.google.com/view/esobe2022salzburg">12th European Seminar on Bayesian Econometrics</a> (ESOBE, Salzburg), 2022; scientific committee, OeNB/SUERF Economic Conference 2025, 2026'
+            items:
+              - text: "Local organizing committee, Annual Meeting NOeG"
+                meta: "CEU, Vienna &middot; 2026"
+              - text: 'Local organizing and scientific committee, <a href="https://sites.google.com/view/esobe2022salzburg">12th European Seminar on Bayesian Econometrics</a>'
+                meta: "ESOBE, Salzburg &middot; 2022"
+              - text: "Scientific committee, OeNB/SUERF Economic Conference"
+                meta: "2025, 2026"
           - label: "Departmental"
-            val: "Analysis of student performance (PLUS); Job Market hiring committee (WU, 2023&ndash;2026); PhD program hiring committee (WU, 2024); QA teaching peer-evaluation; Key Fields of Expertise selection committee"
+            items:
+              - text: "Job Market hiring committee"
+                meta: "WU &middot; 2023&ndash;2026"
+              - text: "PhD program hiring committee"
+                meta: "WU &middot; 2024"
+              - text: "Analysis of student performance"
+                meta: "PLUS"
+              - text: "QA teaching peer-evaluation"
+              - text: "Key Fields of Expertise selection committee"
       - type: sub
         text: "Referee"
       - type: deflist
@@ -73,27 +115,6 @@ sections:
             val: "Energy Economics, Economics Letters, IMF Economic Review, International Journal of Forecasting, Journal of Applied Econometrics, Journal of Business &amp; Economic Statistics, Journal of Econometrics, Journal of Economic Dynamics &amp; Control, Journal of Money, Credit and Banking, Journal of the American Statistical Association, Journal of the Royal Statistical Society, Macroeconomic Dynamics, Review of Economic Studies, Review of Economics and Statistics, Statistica Sinica, Quantitative Economics, among others"
           - label: "Other"
             val: "Deutsche Forschungsgemeinschaft (DFG), ECB Working Paper Series, OeNB Jubil&auml;umsfonds, Swiss National Science Foundation"
-
-  - id: education
-    nav: Education
-    title: Education
-    blocks:
-      - type: entry
-        role: "Venia Docendi"
-        org: "University of Salzburg, Economics &mdash; habilitation, &ldquo;Structural and predictive inference with parametric and nonparametric models in economics&rdquo;"
-        date: "01/2023"
-      - type: entry
-        role: "Ph.D., Economics"
-        org: "WU Vienna &mdash; &ldquo;Bayesian inference in high-dimensional multivariate time series models with applications in macroeconomics and finance&rdquo;"
-        date: "09/2019"
-      - type: entry
-        role: "M.Sc., Economics"
-        org: "WU Vienna"
-        date: "06/2018"
-      - type: entry
-        role: "B.Sc."
-        org: "WU Vienna, Business, Economics and Social Sciences"
-        date: "07/2016"
 
   - id: honors
     nav: Honors
@@ -118,11 +139,15 @@ sections:
     blocks:
       - type: entry
         role: "Inference with Bayesian nonparametric models in the presence of measurement errors and outliers"
-        org: 'Jubil&auml;umsfonds der OeNB (PI) &mdash; EUR 168,000 &middot; <a href="https://mpfarrho.github.io/project18765/">project&nbsp;18765</a>'
+        amount: "EUR 168,000"
+        org: "PI &middot; Jubil&auml;umsfonds der OeNB"
+        pill_label: "project 18765"
+        pill_url: "/project18765/"
         date: "2022&ndash;2024"
       - type: entry
         role: "Between fostering and limiting central bank independence: the impact of constitutional court decisions"
-        org: "Jubil&auml;umsfonds der OeNB (co-PI, PI: F. Huber) &mdash; EUR 118,000"
+        amount: "EUR 118,000"
+        org: "co-PI (PI: F. Huber) &middot; Jubil&auml;umsfonds der OeNB"
         date: "2020&ndash;2022"
 
   - id: presentations
@@ -132,7 +157,21 @@ sections:
       - type: deflist
         rows:
           - label: "Recent and scheduled"
-            val: 'Macroeconomic Modelling in Times of Uncertainty (Banca d&rsquo;Italia); 7th Vienna Workshop on High-Dimensional Time Series in Macroeconomics and Finance (IHS); 13th ECB Conference on Forecasting Techniques; SNB Research Seminar (Z&uuml;rich); Insightful Minds in International Macro Seminar (<a href="https://sites.google.com/view/imimseminars/home">IMIM</a>); Economics Research Seminar (JKU Linz); 15th RCEA Bayesian Econometrics Workshop (Universidad del Atl&aacute;ntico Medio)'
+            items:
+              - text: "Macroeconomic Modelling in Times of Uncertainty"
+                meta: "Banca d&rsquo;Italia"
+              - text: "7th Vienna Workshop on High-Dimensional Time Series in Macroeconomics and Finance"
+                meta: "IHS"
+              - text: "13th ECB Conference on Forecasting Techniques"
+                meta: "ECB"
+              - text: "SNB Research Seminar"
+                meta: "Z&uuml;rich"
+              - text: "Insightful Minds in International Macro Seminar"
+                meta: '<a href="https://sites.google.com/view/imimseminars/home">IMIM</a>'
+              - text: "Economics Research Seminar"
+                meta: "JKU Linz"
+              - text: "15th RCEA Bayesian Econometrics Workshop"
+                meta: "Universidad del Atl&aacute;ntico Medio"
 
   - id: teaching
     nav: Teaching
@@ -141,12 +180,47 @@ sections:
       - type: deflist
         rows:
           - label: "Undergraduate"
-            val: "Econometrics II (WU); Economic Modeling (WU, macro part); Macroeconomics (PLUS; univie; WU)"
+            items:
+              - text: "Econometrics II"
+                meta: "WU"
+              - text: 'Economic Modeling <span class="role-note">(macro part)</span>'
+                meta: "WU"
+              - text: "Macroeconomics"
+                meta: "PLUS &middot; univie &middot; WU"
           - label: "Graduate"
-            val: 'Advanced Macroeconometrics (WU, <a href="https://github.com/mpfarrho/WU-macroeconometrics/blob/main/syllabus-ST-adv.md">science-track syllabus</a>; univie); Macroeconometrics (WU, <a href="https://github.com/mpfarrho/WU-macroeconometrics/blob/main/syllabus-AT.md">applied-track syllabus</a>; PLUS); Macroeconometrics: structural and predictive inference (PLUS; univie); Methods in Economics (PLUS); Foundational Econometrics (univie); Introduction to Bayesian Econometrics (univie)'
+            items:
+              - text: "Advanced Macroeconometrics"
+                pill_label: "science-track syllabus"
+                pill_url: "https://github.com/mpfarrho/WU-macroeconometrics/blob/main/syllabus-ST-adv.md"
+                meta: "WU &middot; univie"
+              - text: "Macroeconometrics"
+                pill_label: "applied-track syllabus"
+                pill_url: "https://github.com/mpfarrho/WU-macroeconometrics/blob/main/syllabus-AT.md"
+                meta: "WU &middot; PLUS"
+              - text: "Macroeconometrics: structural and predictive inference"
+                meta: "PLUS &middot; univie"
+              - text: "Methods in Economics"
+                meta: "PLUS"
+              - text: "Foundational Econometrics"
+                meta: "univie"
+              - text: "Introduction to Bayesian Econometrics"
+                meta: "univie"
           - label: "Other"
-            val: "EIPA course &ldquo;Macroeconomy-at-Risk: Advanced Methods for Density and Tail Risk Predictions&rdquo; for the European Commission (DG ECFIN); Rethinking Economics, &ldquo;Predictive inference and forecast evaluation metrics&rdquo; (University of T&uuml;bingen); Sommerakademie (Talente O&Ouml;, high-school students)"
+            items:
+              - text: "EIPA course &ldquo;Macroeconomy-at-Risk: Advanced Methods for Density and Tail Risk Predictions&rdquo;"
+                meta: "European Commission (DG ECFIN)"
+              - text: "Rethinking Economics, &ldquo;Predictive inference and forecast evaluation metrics&rdquo;"
+                meta: "University of T&uuml;bingen"
+              - text: 'Sommerakademie <span class="role-note">(high-school students)</span>'
+                meta: "Talente O&Ouml;"
           - label: "Committee member"
-            val: "Habilitation commission (Heimberger, 2025); PhD committee (Scheckel, Agati)"
+            items:
+              - text: "Habilitation commission (Heimberger)"
+                meta: "2025"
+              - text: "PhD committee (Scheckel, Agati)"
           - label: "Thesis supervision"
-            val: 'BSc/MSc theses (WU, univie) &mdash; <a href="https://gist.github.com/mpfarrho/abef507abc1f0a8de756efdb5918145f">supervision guidelines</a>'
+            items:
+              - text: "BSc/MSc theses"
+                pill_label: "supervision guidelines"
+                pill_url: "https://gist.github.com/mpfarrho/abef507abc1f0a8de756efdb5918145f"
+                meta: "WU &middot; univie"
