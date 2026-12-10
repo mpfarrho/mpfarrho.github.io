@@ -60,7 +60,12 @@
       {%- endfor -%}
     {%- else -%}
       {%- if b.date contains '&ndash;' -%}{%- assign has_ranges = true -%}{%- endif -%}
-      {%- assign parts = b.date | split: '&ndash;' -%}
+      {%- if b.bar_start -%}
+        {%- assign bar_date = b.bar_start | append: '&ndash;' | append: b.date -%}
+      {%- else -%}
+        {%- assign bar_date = b.date -%}
+      {%- endif -%}
+      {%- assign parts = bar_date | split: '&ndash;' -%}
       {%- assign s_my = parts[0] | strip | split: '/' -%}
       {%- if s_my.size == 2 -%}
         {%- assign mf = s_my[0] | slice: 0, 1 -%}
@@ -70,7 +75,7 @@
         {%- assign sm = s_my[0] | times: 12 -%}
       {%- endif -%}
       {%- assign after_dash = parts[1] | strip -%}
-      {%- if b.date contains '&ndash;' and after_dash == '' -%}
+      {%- if bar_date contains '&ndash;' and after_dash == '' -%}
         {%- assign em = now_total -%}
         {%- assign min_end = sm | plus: 6 -%}
         {%- if em < min_end -%}{%- assign em = min_end -%}{%- endif -%}
@@ -170,7 +175,12 @@
           </div>
         </div>
       {%- else -%}
-        {%- assign parts = b.date | split: '&ndash;' -%}
+        {%- if b.bar_start -%}
+          {%- assign bar_date = b.bar_start | append: '&ndash;' | append: b.date -%}
+        {%- else -%}
+          {%- assign bar_date = b.date -%}
+        {%- endif -%}
+        {%- assign parts = bar_date | split: '&ndash;' -%}
         {%- assign s_my = parts[0] | strip | split: '/' -%}
         {%- if s_my.size == 2 -%}
           {%- assign mf = s_my[0] | slice: 0, 1 -%}
@@ -186,7 +196,7 @@
         {%- assign after_dash = parts[1] | strip -%}
         {%- assign entry_current = false -%}
         {%- assign min_w = 4.0 -%}
-        {%- if b.date contains '&ndash;' and after_dash == '' -%}
+        {%- if bar_date contains '&ndash;' and after_dash == '' -%}
           {%- assign entry_current = true -%}
           {%- assign em = now_total -%}
           {%- assign min_end = sm | plus: 6 -%}

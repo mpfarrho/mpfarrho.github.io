@@ -4,6 +4,8 @@
 #   - type: entry    -> role / org / date ledger row (.entry); give `roles:`
 #                       (a list of role/date pairs) instead of role/date to
 #                       stack several titles at one org (e.g. a promotion);
+#                       optional `bar_start:` sets a start MM/YYYY for the bar only
+#                       when `date:` shows just the completion date (#education);
 #                       optional `thesis:` adds an italic subtitle line (#education);
 #                       optional `amount:` + `pill_label:`/`pill_url:` formats a grant
 #   - type: sub      -> serif-italic subheading (.sub)
@@ -57,14 +59,17 @@ sections:
         role: "Ph.D., Economics"
         org: "WU Vienna"
         thesis: "Bayesian inference in high-dimensional multivariate time series models with applications in macroeconomics and finance"
+        bar_start: "07/2018"
         date: "09/2019"
       - type: entry
         role: "M.Sc., Economics"
         org: "WU Vienna"
+        bar_start: "09/2016"
         date: "06/2018"
       - type: entry
         role: "B.Sc."
         org: "WU Vienna, Business, Economics and Social Sciences"
+        bar_start: "03/2013"
         date: "07/2016"
 
   - id: activities
