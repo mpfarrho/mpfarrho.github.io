@@ -1,7 +1,12 @@
 {%- assign gs_meta = site.data.citations.metadata -%}
 {%- if gs_meta.total_citations -%}
+  {%- assign gs_years = gs_meta.by_year -%}
+  {%- if gs_years and gs_years.size > 5 -%}
+    {%- assign gs_offset = gs_years.size | minus: 5 -%}
+    {%- assign gs_years = gs_years | slice: gs_offset, 5 -%}
+  {%- endif -%}
   {%- assign gs_max = 1 -%}
-  {%- for y in gs_meta.by_year -%}
+  {%- for y in gs_years -%}
     {%- if y.citations > gs_max -%}
       {%- assign gs_max = y.citations -%}
     {%- endif -%}
@@ -12,10 +17,10 @@
     aria-label="Google Scholar ({{ gs_meta.total_citations }} citations{% if gs_meta.h_index %}, h-index {{ gs_meta.h_index }}{% endif %})"
   >
     <i class="ai ai-google-scholar" aria-hidden="true"></i>
-    {%- if gs_meta.by_year -%}
+    {%- if gs_years -%}
       <span class="gs-divider" aria-hidden="true"></span>
       <span class="gs-bars" aria-hidden="true">
-        {%- for y in gs_meta.by_year -%}
+        {%- for y in gs_years -%}
           {%- assign bar_h = y.citations | times: 16 | divided_by: gs_max -%}
           {%- if bar_h < 2 -%}
             {%- assign bar_h = 2 -%}
