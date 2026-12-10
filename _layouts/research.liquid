@@ -31,7 +31,10 @@
             <ul>
               {% for s in page.sections %}
                 <li>
-                  <a href="#{{ s.id }}">{{ s.title }}</a>
+                  <a href="#{{ s.id }}">
+                    <span>{{ s.title }}</span>
+                    <span class="toc-count">{%- bibliography_count --query {{ s.query }} -%}</span>
+                  </a>
                 </li>
               {% endfor %}
             </ul>

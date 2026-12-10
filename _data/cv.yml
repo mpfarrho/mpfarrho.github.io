@@ -149,4 +149,4 @@ sections:
           - label: "Committee member"
             val: "Habilitation commission (Heimberger, 2025); PhD committee (Scheckel, Agati)"
           - label: "Thesis supervision"
-            val: '15 BSc/MSc theses (WU), 1 MSc thesis (univie) &mdash; <a href="https://gist.github.com/mpfarrho/abef507abc1f0a8de756efdb5918145f">supervision guidelines</a>'
+            val: 'BSc/MSc theses (WU, univie) &mdash; <a href="https://gist.github.com/mpfarrho/abef507abc1f0a8de756efdb5918145f">supervision guidelines</a>'

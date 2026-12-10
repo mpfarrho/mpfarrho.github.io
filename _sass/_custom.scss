@@ -555,7 +555,10 @@ html[data-theme="dark"] .hero-photo img.only-dark {
   border-left: 1px solid var(--rule);
 }
 .toc a {
-  display: block;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
   font-size: 14px;
   color: var(--muted);
   padding: 7px 0 7px 18px;
@@ -565,6 +568,14 @@ html[data-theme="dark"] .hero-photo img.only-dark {
     color 0.18s,
     border-color 0.18s;
 }
+.toc-count {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.18s;
+}
 .toc a:hover {
   color: var(--ink);
 }
@@ -572,6 +583,9 @@ html[data-theme="dark"] .hero-photo img.only-dark {
   color: var(--accent-ink);
   border-left-color: var(--accent);
   font-weight: 500;
+}
+.toc a.active .toc-count {
+  color: var(--accent-ink);
 }
 
 /* ---------- sticky section dropdown (mobile replacement for .toc) ---------- */
@@ -855,6 +869,9 @@ section.block:last-child {
   padding-top: 0;
   padding-right: 0;
   font-variant-numeric: tabular-nums;
+}
+.cv-rail.is-points .entry-date {
+  text-align: right;
 }
 .cv-rail .entry-date.prev {
   opacity: 0.82;
@@ -1441,8 +1458,10 @@ body.project .block h3 {
     grid-template-columns: 1fr;
     gap: 2px 16px;
   }
-  .cv-rail .entry-date {
+  .cv-rail .entry-date,
+  .cv-rail.is-points .entry-date {
     width: auto;
+    text-align: left;
   }
   .cv-rail .cv-span-track {
     max-width: 15ch;

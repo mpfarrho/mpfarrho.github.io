@@ -1,10 +1,11 @@
 {%- comment -%}
-  Renders the `Curriculum vitae` (#cv) entries on the Home page with:
+  Renders `Curriculum vitae` (#cv) and `Education` (#education) entries on Home:
   1. Left hairline rail + node (.is-current filled for ongoing roles ending in `&ndash;`).
-  2. Fixed 15ch tabular-mono date column so every start date and en-dash (`–`) aligns
-     vertically across ongoing (`10/2026–`) and concluded (`09/2023–09/2026`) roles.
-  3. Proportional segmented tenure bar aligned opposite the institution (.org) row,
-     computed automatically at build time from the MM/YYYY date strings in _data/cv.yml.
+  2. Fixed 15ch tabular-mono date column: left-aligned when the section uses date ranges
+     (so start dates and en-dashes `–` align vertically across ongoing and concluded roles),
+     or right-aligned when all dates in the section are single completion dates (MM/YYYY).
+  3. Proportional tenure / milestone bar opposite the institution (.org) row, computed at
+     build time from the MM/YYYY strings in _data/cv.yml.
      Note: Liquid 4 parses leading-zero strings ("08", "09") as octal in Integer(), so
      leading zeros are stripped from MM before arithmetic.
 {%- endcomment -%}
@@ -13,11 +14,13 @@
 {%- assign now_total = now_y | times: 12 | plus: now_m -%}
 {%- assign min_m = 999999 -%}
 {%- assign max_m = 0 -%}
+{%- assign has_ranges = false -%}
 
 {%- for b in include.blocks -%}
   {%- if b.type == 'entry' -%}
     {%- if b.roles -%}
       {%- for r in b.roles -%}
+        {%- if r.date contains '&ndash;' -%}{%- assign has_ranges = true -%}{%- endif -%}
         {%- assign parts = r.date | split: '&ndash;' -%}
         {%- assign s_my = parts[0] | strip | split: '/' -%}
         {%- if s_my.size == 2 -%}
@@ -56,6 +59,7 @@
         {%- if em > max_m -%}{%- assign max_m = em -%}{%- endif -%}
       {%- endfor -%}
     {%- else -%}
+      {%- if b.date contains '&ndash;' -%}{%- assign has_ranges = true -%}{%- endif -%}
       {%- assign parts = b.date | split: '&ndash;' -%}
       {%- assign s_my = parts[0] | strip | split: '/' -%}
       {%- if s_my.size == 2 -%}
@@ -96,7 +100,7 @@
 {%- assign span_m = max_m | minus: min_m -%}
 {%- if span_m < 1 -%}{%- assign span_m = 1 -%}{%- endif -%}
 
-<div class="cv-rail">
+<div class="cv-rail{% unless has_ranges %} is-points{% endunless %}">
   {%- for b in include.blocks -%}
     {%- if b.type == 'entry' -%}
       {%- if b.roles -%}
@@ -130,6 +134,7 @@
               {%- endif -%}
               {%- assign after_dash = parts[1] | strip -%}
               {%- assign r_curr = false -%}
+              {%- assign min_w = 3.5 -%}
               {%- if r.date contains '&ndash;' and after_dash == '' -%}
                 {%- assign r_curr = true -%}
                 {%- assign em = now_total -%}
@@ -150,10 +155,13 @@
                 {%- endif -%}
               {%- else -%}
                 {%- assign em = sm | plus: 1 -%}
+                {%- assign min_w = 7.0 -%}
               {%- endif -%}
               {%- assign left_pct = sm | minus: min_m | times: 100.0 | divided_by: span_m -%}
               {%- assign width_pct = em | minus: sm | times: 100.0 | divided_by: span_m -%}
-              {%- if width_pct < 3.5 -%}{%- assign width_pct = 3.5 -%}{%- endif -%}
+              {%- if width_pct < min_w -%}{%- assign width_pct = min_w -%}{%- endif -%}
+              {%- assign max_left = 100.0 | minus: width_pct -%}
+              {%- if left_pct > max_left -%}{%- assign left_pct = max_left -%}{%- endif -%}
               <span
                 class="cv-span-seg{% if r_curr %} is-current{% elsif forloop.first == false %} is-prev{% endif %}"
                 style="left: {{ left_pct | round: 1 }}%; width: {{ width_pct | round: 1 }}%"
@@ -177,6 +185,7 @@
         {%- endif -%}
         {%- assign after_dash = parts[1] | strip -%}
         {%- assign entry_current = false -%}
+        {%- assign min_w = 4.0 -%}
         {%- if b.date contains '&ndash;' and after_dash == '' -%}
           {%- assign entry_current = true -%}
           {%- assign em = now_total -%}
@@ -197,10 +206,13 @@
           {%- endif -%}
         {%- else -%}
           {%- assign em = sm | plus: 1 -%}
+          {%- assign min_w = 7.0 -%}
         {%- endif -%}
         {%- assign left_pct = sm | minus: min_m | times: 100.0 | divided_by: span_m -%}
         {%- assign width_pct = em | minus: sm | times: 100.0 | divided_by: span_m -%}
-        {%- if width_pct < 4.0 -%}{%- assign width_pct = 4.0 -%}{%- endif -%}
+        {%- if width_pct < min_w -%}{%- assign width_pct = min_w -%}{%- endif -%}
+        {%- assign max_left = 100.0 | minus: width_pct -%}
+        {%- if left_pct > max_left -%}{%- assign left_pct = max_left -%}{%- endif -%}
         <div class="entry cv-rail-row{% if entry_current %} is-current{% endif %}">
           <span class="cv-rail-node" aria-hidden="true"></span>
           <span class="role">{{ b.role }}</span>
