@@ -8,8 +8,7 @@ nav_order: 1
 subtitle: Department of Economics &middot; WU Vienna
 headline: Welcome
 profile:
-  image: prof_pic.jpg
-  image_dark: prof_pic_dark.jpg
+  image: profile_pic.png
 ---
 
 <p class="lead">
