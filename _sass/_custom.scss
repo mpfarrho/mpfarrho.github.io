@@ -428,35 +428,39 @@ html[data-theme="dark"] .hero-photo img.only-dark {
   background: color-mix(in srgb, var(--accent) 8%, transparent);
 }
 /* under the photo: single non-wrapping row of 5 circle icons that morph
-   inline into compact mono pills on desktop hover/focus; the page-head
-   reuse (research) keeps the inline flex row above */
+   inline into compact mono pills via 0fr -> 1fr CSS Grid track interpolation
+   (no width:auto snap, no neighbor resizing); the page-head reuse (research)
+   keeps the inline flex row above */
 .hero-photo .profiles {
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  margin: 16px 0 0;
+  justify-content: flex-end;
+  gap: 14.5px;
+  margin: 16px 0 0 -90px;
 }
 .hero-photo .profiles a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
   height: 38px;
-  padding: 0;
+  min-width: 38px;
+  padding: 0 10px;
   border-radius: 999px;
   white-space: nowrap;
   flex-shrink: 0;
   font-size: 12px;
   transition:
-    width 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-    padding 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.16s,
-    border-color 0.16s,
-    background 0.16s;
+    color 0.16s ease,
+    border-color 0.16s ease,
+    background 0.16s ease;
 }
 .hero-photo .profiles a i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
   font-size: 16px;
   line-height: 1;
   flex-shrink: 0;
@@ -467,39 +471,34 @@ html[data-theme="dark"] .hero-photo img.only-dark {
 .hero-photo .profiles a i.si-linkedin {
   font-size: 14.5px;
 }
+.hero-photo .profiles .prof-label-wrap {
+  display: inline-grid;
+  grid-template-columns: 0fr;
+  transition: grid-template-columns 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
 .hero-photo .profiles .prof-label {
-  display: inline-block;
-  max-width: 0;
-  opacity: 0;
+  min-width: 0;
   overflow: hidden;
-  margin-left: 0;
   white-space: nowrap;
+  opacity: 0;
   font-family: var(--mono);
   font-size: 11.5px;
   letter-spacing: 0.01em;
-  transition:
-    max-width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.16s ease,
-    margin-left 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.18s ease;
 }
-@media (hover: hover) and (min-width: 881px) {
-  .hero-photo .profiles:has(a:hover, a:focus-visible) {
-    gap: 4px;
-  }
-  .hero-photo .profiles:has(a:hover, a:focus-visible) a:not(:hover):not(:focus-visible) {
-    width: 34px;
-    height: 34px;
-  }
-  .hero-photo .profiles a:hover,
-  .hero-photo .profiles a:focus-visible {
-    width: auto;
-    padding: 0 11px;
+.hero-photo .profiles .prof-label::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+}
+@media (hover: hover) {
+  .hero-photo .profiles a:hover .prof-label-wrap,
+  .hero-photo .profiles a:focus-visible .prof-label-wrap {
+    grid-template-columns: 1fr;
   }
   .hero-photo .profiles a:hover .prof-label,
   .hero-photo .profiles a:focus-visible .prof-label {
-    max-width: 84px;
     opacity: 1;
-    margin-left: 6px;
   }
 }
 
@@ -1504,7 +1503,9 @@ body.project .block h3 {
     order: -1;
   }
   .hero-photo .profiles {
-    margin-top: 14px;
+    justify-content: flex-start;
+    gap: 12.5px;
+    margin: 14px -90px 0 0;
   }
   .layout {
     grid-template-columns: 1fr;
@@ -1675,6 +1676,14 @@ body.project .block h3 {
   }
 }
 
+@media (max-width: 880px) and (hover: none) {
+  .hero-photo .profiles {
+    justify-content: space-between;
+    gap: 6px;
+    margin: 14px 0 0;
+  }
+}
+
 /* Landscape phones fall under the 880px stacking breakpoint but are short and
    wide: stacking the photo on top buries the bio below the fold. Restore the
    side-by-side hero (text left, photo right) when the viewport is short. The
@@ -1689,9 +1698,15 @@ body.project .block h3 {
     order: 0;
     max-width: 200px;
   }
+  .hero-photo .profiles {
+    justify-content: space-between;
+    gap: 6px;
+    margin: 14px 0 0;
+  }
   .hero-photo .profiles a {
-    width: 34px;
     height: 34px;
+    min-width: 34px;
+    padding: 0 8px;
   }
 }
 

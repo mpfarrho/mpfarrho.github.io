@@ -51,27 +51,27 @@
             <nav class="profiles" aria-label="Academic profiles">
               {% if site.data.socials.scholar_userid %}
                 <a href="https://scholar.google.at/citations?user={{ site.data.socials.scholar_userid }}" aria-label="Google Scholar">
-                  <i class="ai ai-google-scholar" aria-hidden="true"></i><span class="prof-label">Scholar</span>
+                  <i class="ai ai-google-scholar" aria-hidden="true"></i><span class="prof-label-wrap"><span class="prof-label">Scholar</span></span>
                 </a>
               {% endif %}
               {% if site.data.socials.repec %}
                 <a href="{{ site.data.socials.repec.url }}" aria-label="{{ site.data.socials.repec.title }}">
-                  <i class="ai ai-ideas-repec" aria-hidden="true"></i><span class="prof-label">RePEc</span>
+                  <i class="ai ai-ideas-repec" aria-hidden="true"></i><span class="prof-label-wrap"><span class="prof-label">RePEc</span></span>
                 </a>
               {% endif %}
               {% if site.data.socials.orcid_id %}
                 <a href="https://orcid.org/{{ site.data.socials.orcid_id }}" aria-label="ORCID">
-                  <i class="ai ai-orcid" aria-hidden="true"></i><span class="prof-label">ORCID</span>
+                  <i class="ai ai-orcid" aria-hidden="true"></i><span class="prof-label-wrap"><span class="prof-label">ORCID</span></span>
                 </a>
               {% endif %}
               {% if site.data.socials.github_username %}
                 <a href="https://github.com/{{ site.data.socials.github_username }}" aria-label="GitHub">
-                  <i class="si si-github" aria-hidden="true"></i><span class="prof-label">GitHub</span>
+                  <i class="si si-github" aria-hidden="true"></i><span class="prof-label-wrap"><span class="prof-label">GitHub</span></span>
                 </a>
               {% endif %}
               {% if site.data.socials.linkedin_username %}
                 <a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}/" aria-label="LinkedIn">
-                  <i class="si si-linkedin" aria-hidden="true"></i><span class="prof-label">LinkedIn</span>
+                  <i class="si si-linkedin" aria-hidden="true"></i><span class="prof-label-wrap"><span class="prof-label">LinkedIn</span></span>
                 </a>
               {% endif %}
             </nav>
