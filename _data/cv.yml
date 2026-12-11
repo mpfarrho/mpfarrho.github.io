@@ -6,7 +6,7 @@
 #                       stack several titles at one org (e.g. a promotion);
 #                       optional `bar_start:` sets a start MM/YYYY for the bar only
 #                       when `date:` shows just the completion date (#education);
-#                       optional `thesis:` adds an italic subtitle line (#education);
+#                       optional `thesis:` adds a quoted subtitle line (#education);
 #                       optional `amount:` + `pill_label:`/`pill_url:` formats a grant
 #   - type: sub      -> serif-italic subheading (.sub)
 #   - type: deflist  -> label/value rows (.deflist), one <dl> per block; each row
