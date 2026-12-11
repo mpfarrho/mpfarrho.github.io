@@ -53,7 +53,41 @@
                 <h2>{{ s.title }}</h2>
               {% endif %}
               <div class="block-rule"></div>
-              {% bibliography --query {{ s.query }} %}
+              {% if s.id == 'published' %}
+                {% capture pub_bib %}{% bibliography --query {{ s.query }} %}{% endcapture %}
+                {% assign pub_chunks = pub_bib | split: '<!-- PUB_YEAR:' %}
+                {% assign seen_years = '|' %}
+                {% for chunk in pub_chunks offset: 1 %}
+                  {% assign yr = chunk | split: '-->' | first | strip %}
+                  {% assign yr_token = '|' | append: yr | append: '|' %}
+                  {% unless seen_years contains yr_token %}
+                    {% assign seen_years = seen_years | append: yr | append: '|' %}
+                  {% endunless %}
+                {% endfor %}
+                {% assign pub_years = seen_years | split: '|' %}
+                {% for grp_yr in pub_years %}
+                  {% if grp_yr != '' %}
+                    <div class="pub-year-group" data-year-group="{{ grp_yr }}">
+                      <div class="pub-year-head">
+                        <span class="pub-year-label">{{ grp_yr }}</span>
+                        <span class="pub-year-line"></span>
+                      </div>
+                      <ol class="bibliography">
+                        {% for chunk in pub_chunks offset: 1 %}
+                          {% assign yr_raw = chunk | split: '-->' | first %}
+                          {% assign yr = yr_raw | strip %}
+                          {% if yr == grp_yr %}
+                            {% assign li_body = chunk | remove_first: yr_raw | remove_first: '-->' | split: '</li>' | first %}
+                            <li>{{ li_body }}</li>
+                          {% endif %}
+                        {% endfor %}
+                      </ol>
+                    </div>
+                  {% endif %}
+                {% endfor %}
+              {% else %}
+                {% bibliography --query {{ s.query }} %}
+              {% endif %}
               {% if s.id == 'published' %}
                 <p id="pubFilterEmpty" class="pub-filter-empty" hidden>No matching published papers.</p>
               {% endif %}

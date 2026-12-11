@@ -144,8 +144,8 @@ body.project .block > p a,
 body.project .block li a {
   color: var(--link);
   text-decoration: underline solid currentColor;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
   border-radius: 2px;
   transition:
     background 0.15s,
@@ -306,13 +306,14 @@ li {
 }
 .hero-grid {
   display: grid;
-  grid-template-columns: 1fr 300px;
-  gap: 60px;
+  grid-template-columns: minmax(0, 1fr) 248px;
+  gap: 48px;
   align-items: start;
 }
 .eyebrow {
   font-family: var(--mono);
   font-size: 12px;
+  line-height: 1.1;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent-ink);
@@ -339,7 +340,7 @@ li {
   line-height: 1.7;
   color: var(--ink);
   margin: 0 0 20px;
-  max-width: 60ch;
+  max-width: 64ch;
 }
 .note {
   font-family: var(--serif-text);
@@ -347,7 +348,7 @@ li {
   color: var(--ink);
   font-size: 18px;
   line-height: 1.7;
-  max-width: 60ch;
+  max-width: 64ch;
   margin: 0 0 18px;
   /* MDB ships its own .note component (6px grey border-left + padding via
      mdb.min.css, loaded before this sheet); neutralise it so these paragraphs
@@ -356,6 +357,9 @@ li {
   border-radius: 0;
   padding: 0;
   background: none;
+}
+.note:last-child {
+  margin-bottom: 0;
 }
 .note em,
 .note i {
@@ -417,25 +421,86 @@ html[data-theme="dark"] .hero-photo img.only-dark {
   padding: 6px 14px;
   transition: all 0.18s;
 }
-.profiles a:hover {
+.profiles a:hover,
+.profiles a:focus-visible {
   color: var(--accent-ink);
   border-color: var(--accent-ink);
   background: color-mix(in srgb, var(--accent) 8%, transparent);
 }
-/* under the photo the five chips stack as a compact two-column grid; the
-   page-head reuse (research) keeps the inline flex row above */
+/* under the photo: single non-wrapping row of 5 circle icons that morph
+   inline into compact mono pills on desktop hover/focus; the page-head
+   reuse (research) keeps the inline flex row above */
 .hero-photo .profiles {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 16px 0 0;
 }
 .hero-photo .profiles a {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  min-height: 44px;
-  padding: 6px 10px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 12px;
+  transition:
+    width 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.16s,
+    border-color 0.16s,
+    background 0.16s;
+}
+.hero-photo .profiles a i {
+  font-size: 16px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.hero-photo .profiles a i.ai-ideas-repec {
+  font-size: 17px;
+}
+.hero-photo .profiles a i.si-linkedin {
+  font-size: 14.5px;
+}
+.hero-photo .profiles .prof-label {
+  display: inline-block;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin-left: 0;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.01em;
+  transition:
+    max-width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.16s ease,
+    margin-left 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) and (min-width: 881px) {
+  .hero-photo .profiles:has(a:hover, a:focus-visible) {
+    gap: 4px;
+  }
+  .hero-photo .profiles:has(a:hover, a:focus-visible) a:not(:hover):not(:focus-visible) {
+    width: 34px;
+    height: 34px;
+  }
+  .hero-photo .profiles a:hover,
+  .hero-photo .profiles a:focus-visible {
+    width: auto;
+    padding: 0 11px;
+  }
+  .hero-photo .profiles a:hover .prof-label,
+  .hero-photo .profiles a:focus-visible .prof-label {
+    max-width: 84px;
+    opacity: 1;
+    margin-left: 6px;
+  }
 }
 
 /* ---------- page head (research) ---------- */
@@ -783,8 +848,10 @@ section.block:last-child {
   font-size: 13.5px;
   color: var(--faint);
   white-space: nowrap;
+  width: 15ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
   padding-top: 5px;
-  padding-right: 8px;
   letter-spacing: -0.01em;
 }
 /* stacked variant: several role/date pairs at one org (promotions). Each pair
@@ -823,15 +890,15 @@ section.block:last-child {
   content: "";
   position: absolute;
   left: 3px;
-  top: 18px;
-  bottom: 22px;
+  top: 26px;
+  bottom: 26px;
   width: 1px;
   background: var(--rule);
 }
 .cv-rail .cv-rail-row {
   position: relative;
   margin-left: 0;
-  padding: 11px 8px 12px 4px;
+  padding: 11px 0 12px 4px;
   border-left: 0;
   border-radius: 4px;
   grid-template-columns: 1fr auto;
@@ -843,8 +910,8 @@ section.block:last-child {
 }
 .cv-rail-node {
   position: absolute;
-  left: -19.5px;
-  top: 18px;
+  left: -20px;
+  top: 22.5px;
   width: 7px;
   height: 7px;
   border-radius: 999px;
@@ -863,17 +930,14 @@ section.block:last-child {
   border-color: var(--accent-ink);
   transform: scale(1.18);
 }
-/* left-aligned inside a fixed 15ch (MM/YYYY–MM/YYYY) tabular column so every
-   start date and en-dash (–) lines up vertically across ongoing and past roles */
+/* right-aligned inside a fixed 15ch tabular column so dates snap flush with
+   the duration track and page date margin */
 .cv-rail .entry-date {
   width: 15ch;
-  text-align: left;
+  text-align: right;
   padding-top: 0;
   padding-right: 0;
   font-variant-numeric: tabular-nums;
-}
-.cv-rail.is-points .entry-date {
-  text-align: right;
 }
 .cv-rail .entry-date.prev {
   opacity: 0.82;
@@ -997,6 +1061,34 @@ section.block:last-child {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+.deflist-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 36px;
+  margin-top: 4px;
+}
+.deflist-col {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.deflist-grid-note {
+  font-family: var(--serif-text);
+  font-style: italic;
+  color: var(--faint);
+}
+@media (max-width: 720px) {
+  .deflist-cols {
+    grid-template-columns: 1fr;
+    gap: 3px 0;
+  }
+}
 .personal {
   margin-top: 10px;
   padding: 22px 26px;
@@ -1047,6 +1139,9 @@ section.block:last-child {
     color 0.18s,
     border-color 0.18s,
     background 0.18s;
+}
+.pub-filter-capsule[hidden] {
+  display: none;
 }
 button.pub-filter-capsule:hover {
   color: var(--accent-ink);
@@ -1116,6 +1211,29 @@ mark.pub-hl {
   color: inherit;
   border-radius: 2px;
   padding: 0 1.5px;
+}
+.pub-year-group + .pub-year-group {
+  margin-top: 20px;
+}
+.pub-year-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 2px;
+}
+.pub-year-label {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+}
+.pub-year-line {
+  flex: 1;
+  height: 1px;
+  background: var(--rule-soft);
 }
 
 .pub {
@@ -1507,6 +1625,8 @@ body.project .block h3 {
     padding-bottom: 11px;
   }
   .entry-date {
+    width: auto;
+    text-align: left;
     padding-top: 2px;
   }
   .entry-stack .role.prev {
@@ -1520,8 +1640,7 @@ body.project .block h3 {
     grid-template-columns: 1fr;
     gap: 2px 16px;
   }
-  .cv-rail .entry-date,
-  .cv-rail.is-points .entry-date {
+  .cv-rail .entry-date {
     width: auto;
     text-align: left;
   }
@@ -1570,6 +1689,10 @@ body.project .block h3 {
     order: 0;
     max-width: 200px;
   }
+  .hero-photo .profiles a {
+    width: 34px;
+    height: 34px;
+  }
 }
 
 /* ---------- dark mode: slate-navy accent ---------- */
@@ -1578,6 +1701,7 @@ body.project .block h3 {
    of tinting them with the accent. */
 html[data-theme="dark"] {
   .profiles a:hover,
+  .profiles a:focus-visible,
   a.pill:hover,
   .bib-copy:hover,
   button.pub-filter-capsule:hover {

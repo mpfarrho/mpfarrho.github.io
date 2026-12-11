@@ -1,9 +1,7 @@
 {%- comment -%}
   Renders `Curriculum vitae` (#cv) and `Education` (#education) entries on Home:
-  1. Left hairline rail + node (.is-current filled for ongoing roles ending in `&ndash;`).
-  2. Fixed 15ch tabular-mono date column: left-aligned when the section uses date ranges
-     (so start dates and en-dashes `–` align vertically across ongoing and concluded roles),
-     or right-aligned when all dates in the section are single completion dates (MM/YYYY).
+  1. Left hairline rail + node (.is-current filled for ongoing roles ending in `&ndash;` or `&ndash;present`).
+  2. Fixed 15ch right-aligned tabular-mono date column.
   3. Proportional tenure / milestone bar opposite the institution (.org) row, computed at
      build time from the MM/YYYY strings in _data/cv.yml.
      Note: Liquid 4 parses leading-zero strings ("08", "09") as octal in Integer(), so
@@ -35,7 +33,7 @@
           {%- assign sm = s_my[0] | times: 12 -%}
         {%- endif -%}
         {%- assign after_dash = parts[1] | strip -%}
-        {%- if r.date contains '&ndash;' and after_dash == '' -%}
+        {%- if r.date contains '&ndash;' and (after_dash == '' or after_dash == 'present') -%}
           {%- assign em = now_total -%}
           {%- assign min_end = sm | plus: 6 -%}
           {%- if em < min_end -%}{%- assign em = min_end -%}{%- endif -%}
@@ -75,7 +73,7 @@
         {%- assign sm = s_my[0] | times: 12 -%}
       {%- endif -%}
       {%- assign after_dash = parts[1] | strip -%}
-      {%- if bar_date contains '&ndash;' and after_dash == '' -%}
+      {%- if bar_date contains '&ndash;' and (after_dash == '' or after_dash == 'present') -%}
         {%- assign em = now_total -%}
         {%- assign min_end = sm | plus: 6 -%}
         {%- if em < min_end -%}{%- assign em = min_end -%}{%- endif -%}
@@ -112,7 +110,7 @@
         {%- assign first_parts = b.roles[0].date | split: '&ndash;' -%}
         {%- assign first_after = first_parts[1] | strip -%}
         {%- assign entry_current = false -%}
-        {%- if b.roles[0].date contains '&ndash;' and first_after == '' -%}
+        {%- if b.roles[0].date contains '&ndash;' and (first_after == '' or first_after == 'present') -%}
           {%- assign entry_current = true -%}
         {%- endif -%}
         <div class="entry entry-stack cv-rail-row{% if entry_current %} is-current{% endif %}">
@@ -140,7 +138,7 @@
               {%- assign after_dash = parts[1] | strip -%}
               {%- assign r_curr = false -%}
               {%- assign min_w = 3.5 -%}
-              {%- if r.date contains '&ndash;' and after_dash == '' -%}
+              {%- if r.date contains '&ndash;' and (after_dash == '' or after_dash == 'present') -%}
                 {%- assign r_curr = true -%}
                 {%- assign em = now_total -%}
                 {%- assign min_end = sm | plus: 6 -%}
@@ -196,7 +194,7 @@
         {%- assign after_dash = parts[1] | strip -%}
         {%- assign entry_current = false -%}
         {%- assign min_w = 4.0 -%}
-        {%- if bar_date contains '&ndash;' and after_dash == '' -%}
+        {%- if bar_date contains '&ndash;' and (after_dash == '' or after_dash == 'present') -%}
           {%- assign entry_current = true -%}
           {%- assign em = now_total -%}
           {%- assign min_end = sm | plus: 6 -%}

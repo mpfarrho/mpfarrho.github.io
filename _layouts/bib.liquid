@@ -9,16 +9,22 @@
 {% endcomment %}
 {%- capture venue -%}
 {%- if entry.type == 'article' -%}
-{{ entry.journal }}{% if entry.volume %} {{ entry.volume }}{% if entry.number %}({{ entry.number }}){% endif %}{% endif %}{% if entry.pages %}, {{ entry.pages | replace: '--', '–' }}{% endif %}{% if entry.year %} &middot; {{ entry.year }}{% endif %}
+{{ entry.journal }}{% if entry.volume %} {{ entry.volume }}{% if entry.number %}({{ entry.number }}){% endif %}{% endif %}{% if entry.pages %}, {{ entry.pages | replace: '--', '–' }}{% endif %}
 {%- elsif entry.type == 'incollection' -%}
 {{ entry.booktitle }}{% if entry.chapter %}, ch. {{ entry.chapter }}{% endif %}, {{ entry.year }}
+{%- elsif entry.type == 'unpublished' and entry.arxiv -%}
+arXiv:{{ entry.arxiv }}{% if entry.year %} &middot; {{ entry.year }}{% endif %}
 {%- else -%}
 {{ entry.note }}{% if entry.year %} &middot; {{ entry.year }}{% endif %}
 {%- endif -%}
 {%- endcapture -%}
+{%- if entry.type == 'article' -%}<!-- PUB_YEAR:{{ entry.year | escape }} -->{%- endif -%}
 <div
   class="pub"
   id="{{ entry.key }}"
+  {% if entry.year %}
+    data-year="{{ entry.year | escape }}"
+  {% endif %}
   {% if entry.abbr %}
     data-abbr="{{ entry.abbr | escape }}"
   {% endif %}
@@ -80,7 +86,6 @@
       scholar's 1-based render position (year descending, so 1 = newest); the
       total N is counted live from the same query, so num = N - index + 1 makes
       the newest entry N and the oldest 1, renumbering automatically on rebuild.
-      The year itself sits inline in the .kind venue row above.
     {%- endcomment -%}
     {%- if entry.type == 'article' -%}
       {%- capture pub_total -%}{% bibliography_count --query @article %}{%- endcapture -%}

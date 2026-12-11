@@ -10,7 +10,8 @@
 #                       optional `amount:` + `pill_label:`/`pill_url:` formats a grant
 #   - type: sub      -> serif-italic subheading (.sub)
 #   - type: deflist  -> label/value rows (.deflist), one <dl> per block; each row
-#                       takes either `val:` (prose) or `items:` (text/meta/pill list)
+#                       takes `val:` (prose), `items:` (text/meta/pill list), or
+#                       `grid:` (two-column A-Z list, with optional `grid_note:`)
 #   - type: personal -> the "Off the clock" box (.personal)
 # Values may contain inline HTML (links, entities); they are emitted raw.
 
@@ -22,7 +23,7 @@ sections:
       - type: entry
         roles:
           - role: "Associate Professor"
-            date: "10/2026&ndash;"
+            date: "10/2026&ndash;present"
           - role: "Assistant Professor"
             date: "09/2023&ndash;09/2026"
         org: "Department of Economics, WU Vienna"
@@ -79,11 +80,11 @@ sections:
       - type: entry
         role: "Associate Editor"
         org: '<a href="https://www.cambridge.org/core/journals/macroeconomic-dynamics">Macroeconomic Dynamics</a>'
-        date: "2025&ndash;"
+        date: "2025&ndash;present"
       - type: entry
         role: "Expert"
         org: "European Commission &ldquo;Macro Modelling and Nowcast Pool,&rdquo; JRC Ispra"
-        date: "12/2020&ndash;"
+        date: "12/2020&ndash;present"
       - type: entry
         role: "General Secretary"
         org: 'Austrian Economic Association (<a href="https://www.noeg.ac.at">NOeG</a>)'
@@ -93,7 +94,13 @@ sections:
       - type: deflist
         rows:
           - label: "Memberships"
-            val: "American Economic Association (AEA), Austrian Economic Association (NOeG), Euro Area Business Cycle Network (EABCN), European Economic Association (EEA), Econometric Society (ES), International Society for Bayesian Analysis (ISBA)"
+            grid:
+              - "American Economic Association (AEA)"
+              - "Austrian Economic Association (NOeG)"
+              - "Econometric Society (ES)"
+              - "Euro Area Business Cycle Network (EABCN)"
+              - "European Economic Association (EEA)"
+              - "International Society for Bayesian Analysis (ISBA)"
           - label: "Other"
             items:
               - text: "Local organizing committee, Annual Meeting NOeG"
@@ -117,9 +124,30 @@ sections:
       - type: deflist
         rows:
           - label: "Journals"
-            val: "Energy Economics, Economics Letters, IMF Economic Review, International Journal of Forecasting, Journal of Applied Econometrics, Journal of Business &amp; Economic Statistics, Journal of Econometrics, Journal of Economic Dynamics &amp; Control, Journal of Money, Credit and Banking, Journal of the American Statistical Association, Journal of the Royal Statistical Society, Macroeconomic Dynamics, Review of Economic Studies, Review of Economics and Statistics, Statistica Sinica, Quantitative Economics, among others"
+            grid:
+              - "Economics Letters"
+              - "Energy Economics"
+              - "IMF Economic Review"
+              - "International Journal of Forecasting"
+              - "Journal of Applied Econometrics"
+              - "Journal of Business &amp; Economic Statistics"
+              - "Journal of Economic Dynamics &amp; Control"
+              - "Journal of Econometrics"
+              - "Journal of Money, Credit and Banking"
+              - "Journal of the American Statistical Association"
+              - "Journal of the Royal Statistical Society"
+              - "Macroeconomic Dynamics"
+              - "Quantitative Economics"
+              - "Review of Economic Studies"
+              - "Review of Economics and Statistics"
+              - "Statistica Sinica"
+            grid_note: "among others"
           - label: "Other"
-            val: "Deutsche Forschungsgemeinschaft (DFG), ECB Working Paper Series, OeNB Jubil&auml;umsfonds, Swiss National Science Foundation"
+            grid:
+              - "Deutsche Forschungsgemeinschaft (DFG)"
+              - "ECB Working Paper Series"
+              - "OeNB Jubil&auml;umsfonds"
+              - "Swiss National Science Foundation"
 
   - id: honors
     nav: Honors
@@ -163,6 +191,8 @@ sections:
         rows:
           - label: "Recent and scheduled"
             items:
+              - text: "ESRB Standing Task Force on Scenario Design"
+                meta: "NBP"
               - text: "Macroeconomic Modelling in Times of Uncertainty"
                 meta: "Banca d&rsquo;Italia"
               - text: "7th Vienna Workshop on High-Dimensional Time Series in Macroeconomics and Finance"
