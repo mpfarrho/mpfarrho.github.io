@@ -216,6 +216,7 @@
             var pub = li.querySelector('.pub');
             var hay = [
               pub && pub.getAttribute('data-abbr') ? pub.getAttribute('data-abbr') : '',
+              pub && pub.getAttribute('data-year') ? pub.getAttribute('data-year') : '',
               pub && pub.querySelector('.title') ? pub.querySelector('.title').textContent : '',
               pub && pub.querySelector('.authors') ? pub.querySelector('.authors').textContent : '',
               pub && pub.querySelector('.kind') ? pub.querySelector('.kind').textContent : '',
@@ -230,6 +231,13 @@
               visible.push(li);
             } else {
               li.setAttribute('hidden', '');
+            }
+          });
+          pfSection.querySelectorAll('[data-year-group]').forEach(function (grp) {
+            if (grp.querySelector('.bibliography > li:not([hidden])')) {
+              grp.removeAttribute('hidden');
+            } else {
+              grp.setAttribute('hidden', '');
             }
           });
           if (pfCount) {
