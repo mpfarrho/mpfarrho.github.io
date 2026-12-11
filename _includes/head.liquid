@@ -25,8 +25,8 @@
 {% endif %}
 
 <!-- Fonts & Icons -->
-<link defer rel="stylesheet" href="{{ '/assets/css/academicons.min.css' | relative_url | bust_file_cache }}">
-<link defer rel="stylesheet" href="{{ '/assets/css/scholar-icons.css' | relative_url | bust_file_cache }}">
+<link defer rel="stylesheet" href="{{ '/assets/css/academicons.min.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link defer rel="stylesheet" href="{{ '/assets/css/scholar-icons.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <!--
   Fonts: EB Garamond + IBM Plex Sans + IBM Plex Mono, self-hosted (woff2 files in
   assets/fonts, declared in assets/css/fonts.css). Served locally so no request is
@@ -69,7 +69,7 @@
 {% elsif site.icon != blank %}
   <link rel="shortcut icon" href="{{ site.icon | prepend: '/assets/img/' | relative_url | bust_file_cache}}">
 {% endif %}
-<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url | bust_css_cache }}">
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
 
 <!--
