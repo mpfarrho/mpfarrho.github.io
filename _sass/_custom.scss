@@ -346,7 +346,7 @@ li {
   line-height: 1.7;
   color: var(--ink);
   margin: 0 0 20px;
-  max-width: 64ch;
+  max-width: 74ch;
 }
 .note {
   font-family: var(--serif-text);
@@ -354,7 +354,7 @@ li {
   color: var(--ink);
   font-size: 18px;
   line-height: 1.7;
-  max-width: 64ch;
+  max-width: 74ch;
   margin: 0 0 18px;
   /* MDB ships its own .note component (6px grey border-left + padding via
      mdb.min.css, loaded before this sheet); neutralise it so these paragraphs
@@ -1508,12 +1508,12 @@ body.project .block h3 {
     width: 100%;
     max-width: 240px;
     order: -1;
-    margin: 0 0 24px auto;
+    margin: 0 auto 24px;
   }
   .hero-photo .profiles {
-    justify-content: flex-end;
+    justify-content: center;
     gap: 12.5px;
-    margin: 14px 0 0 -90px;
+    margin: 14px -45px 0;
   }
   .layout {
     grid-template-columns: 1fr;
@@ -1712,8 +1712,7 @@ body.project .block h3 {
     grid-column: 2;
     order: 0;
     max-width: 200px;
-    margin-top: -10px;
-    margin-bottom: 0;
+    margin: -10px 0 0;
   }
   .hero-photo .profiles {
     justify-content: space-between;
