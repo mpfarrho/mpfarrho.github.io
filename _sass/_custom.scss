@@ -1505,15 +1505,15 @@ body.project .block h3 {
     grid-column: 1;
   }
   .hero-photo {
+    width: 100%;
     max-width: 240px;
     order: -1;
-    margin-top: 0;
-    margin-bottom: 24px;
+    margin: 0 0 24px auto;
   }
   .hero-photo .profiles {
-    justify-content: flex-start;
+    justify-content: flex-end;
     gap: 12.5px;
-    margin: 14px -90px 0 0;
+    margin: 14px 0 0 -90px;
   }
   .layout {
     grid-template-columns: 1fr;
