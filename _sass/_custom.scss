@@ -1761,9 +1761,8 @@ html[data-theme="dark"] {
     height: 2px;
   }
   .hero-photo .frame {
-    background:
-      radial-gradient(ellipse 62% 57% at 58% 89%, rgba(148, 150, 154, 0.25) 0%, rgba(96, 98, 102, 0.12) 55%, transparent 100%),
-      radial-gradient(ellipse 100% 92% at 58% 89%, rgba(82, 84, 88, 0.56) 0%, rgba(44, 45, 48, 0.29) 48%, rgba(18, 19, 21, 0.07) 72%, transparent 88%);
+    background: radial-gradient(ellipse 95% 64% at 54% 100%, rgba(255, 255, 255, 0.092) 0%, rgba(255, 255, 255, 0.03) 52%, transparent 96%);
+    box-shadow: 0 16px 34px -20px rgba(236, 240, 246, 0.34);
   }
   .hero-photo img {
     filter: grayscale(0.12) brightness(0.94) contrast(1.02);
