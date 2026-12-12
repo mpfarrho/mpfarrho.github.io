@@ -22,11 +22,13 @@
     <main>
       <section class="hero wrap">
         <div class="hero-grid">
-          <div class="hero-text">
+          <div class="hero-head">
             <p class="eyebrow">{{ page.subtitle }}</p>
             {% if page.headline %}
               <h1>{{ page.headline }}</h1>
             {% endif %}
+          </div>
+          <div class="hero-bio">
             {{ content }}
           </div>
           <div class="hero-photo">

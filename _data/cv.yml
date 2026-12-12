@@ -93,7 +93,7 @@ sections:
         text: "Service &amp; memberships"
       - type: deflist
         rows:
-          - label: "Memberships"
+          - label: 'Memberships <span class="role-note">(present &amp; past)</span>'
             grid:
               - "American Economic Association (AEA)"
               - "Austrian Economic Association (NOeG)"
@@ -108,24 +108,27 @@ sections:
               - text: 'Local organizing and scientific committee, <a href="https://sites.google.com/view/esobe2022salzburg">12th European Seminar on Bayesian Econometrics</a>'
                 meta: "ESOBE, Salzburg &middot; 2022"
               - text: "Scientific committee, OeNB/SUERF Economic Conference"
-                meta: "2025, 2026"
+                meta: "Vienna &middot; 2025, 2026"
           - label: "Departmental"
             items:
               - text: "Job Market hiring committee"
                 meta: "WU &middot; 2023&ndash;2026"
+              - text: "Key Fields of Expertise selection committee"
+                meta: "WU &middot; 2026"
+              - text: 'TA hiring and supervision <span class="role-note">(Macroeconometrics)</span>'
+                meta: "WU &middot; 2024&ndash;2026"
               - text: "PhD program hiring committee"
                 meta: "WU &middot; 2024"
-              - text: "Analysis of student performance"
-                meta: "PLUS"
               - text: "QA teaching peer-evaluation"
-              - text: "Key Fields of Expertise selection committee"
+                meta: "WU &middot; 2024"
+              - text: "Analysis of student performance"
+                meta: "PLUS &middot; 2019"
       - type: sub
         text: "Referee"
       - type: deflist
         rows:
           - label: "Journals"
             grid:
-              - "Economics Letters"
               - "Energy Economics"
               - "IMF Economic Review"
               - "International Journal of Forecasting"
@@ -133,6 +136,7 @@ sections:
               - "Journal of Business &amp; Economic Statistics"
               - "Journal of Economic Dynamics &amp; Control"
               - "Journal of Econometrics"
+              - "Journal of Financial Econometrics"
               - "Journal of Money, Credit and Banking"
               - "Journal of the American Statistical Association"
               - "Journal of the Royal Statistical Society"
@@ -140,7 +144,6 @@ sections:
               - "Quantitative Economics"
               - "Review of Economic Studies"
               - "Review of Economics and Statistics"
-              - "Statistica Sinica"
             grid_note: "among others"
           - label: "Other"
             grid:
@@ -191,22 +194,46 @@ sections:
         rows:
           - label: "Recent and scheduled"
             items:
+              - text: "Annual Workshop Nowcasting"
+                meta: "Paris School of Economics"
               - text: "ESRB Standing Task Force on Scenario Design"
-                meta: "NBP"
+                meta: "NBP, Krak&oacute;w (online)"
               - text: "Macroeconomic Modelling in Times of Uncertainty"
-                meta: "Banca d&rsquo;Italia"
+                meta: "Banca d&rsquo;Italia, Rome"
               - text: "7th Vienna Workshop on High-Dimensional Time Series in Macroeconomics and Finance"
-                meta: "IHS"
+                meta: "IHS, Vienna"
               - text: "13th ECB Conference on Forecasting Techniques"
-                meta: "ECB"
+                meta: "ECB, Frankfurt"
               - text: "SNB Research Seminar"
-                meta: "Z&uuml;rich"
+                meta: "SNB, Z&uuml;rich"
               - text: "Insightful Minds in International Macro Seminar"
-                meta: '<a href="https://sites.google.com/view/imimseminars/home">IMIM</a>'
+                meta: '<a href="https://sites.google.com/view/imimseminars/home">IMIM</a>, online'
               - text: "Economics Research Seminar"
-                meta: "JKU Linz"
+                meta: "JKU, Linz"
               - text: "15th RCEA Bayesian Econometrics Workshop"
-                meta: "Universidad del Atl&aacute;ntico Medio"
+                meta: "Universidad del Atl&aacute;ntico Medio, Gran Canaria"
+          - label: "Conferences and workshops"
+            items:
+              - text: "Annual Conference of the International Association for Applied Econometrics (IAAE)"
+                meta: "2021, 2024"
+              - text: "27th International Conference on Macroeconomic Analysis and International Finance"
+                meta: "2023"
+              - text: "Annual Meeting of the Austrian Economic Association (NOeG)"
+                meta: "2018&ndash;2023"
+              - text: "European Seminar on Bayesian Econometrics (10th, 11th, 12th ESOBE)"
+                meta: "2019, 2021, 2022"
+              - text: '15th International Conference on Computational and Financial Econometrics (CFE) <span class="role-note">(invited session organizer)</span>'
+                meta: "2022"
+              - text: "4th Annual Workshop on Financial Econometrics"
+                meta: "2020"
+              - text: '2nd International Conference on Data Science in Finance with R (DSF-R) <span class="role-note">(invited talk)</span>'
+                meta: "2019"
+              - text: "XII World Conference of the Spatial Econometrics Association (SEA)"
+                meta: "2018"
+          - label: "University research seminars"
+            val: "WU Vienna, Bocconi University, University of Salzburg, University of Strathclyde, University of Vienna"
+          - label: "Policy institutions"
+            val: "European Commission (JRC Ispra), Institute for Advanced Studies (IHS), International Institute for Applied Systems Analysis (IIASA), Oesterreichische Nationalbank (OeNB)"
 
   - id: teaching
     nav: Teaching
@@ -221,7 +248,7 @@ sections:
               - text: 'Economic Modeling <span class="role-note">(macro part)</span>'
                 meta: "WU"
               - text: "Macroeconomics"
-                meta: "PLUS &middot; univie &middot; WU"
+                meta: "WU &middot; univie &middot; PLUS"
           - label: "Graduate"
             items:
               - text: "Advanced Macroeconometrics"
@@ -251,8 +278,9 @@ sections:
           - label: "Committee member"
             items:
               - text: "Habilitation commission (Heimberger)"
-                meta: "2025"
+                meta: "WU &middot; 2025"
               - text: "PhD committee (Scheckel, Agati)"
+                meta: "WU &middot; PLUS"
           - label: "Thesis supervision"
             items:
               - text: "BSc/MSc theses"

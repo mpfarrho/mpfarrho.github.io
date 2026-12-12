@@ -307,8 +307,14 @@ li {
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 248px;
-  gap: 48px;
+  gap: 0 48px;
   align-items: start;
+}
+.hero-head {
+  grid-column: 1 / -1;
+}
+.hero-bio {
+  grid-column: 1;
 }
 .eyebrow {
   font-family: var(--mono);
@@ -368,6 +374,8 @@ li {
 }
 .hero-photo {
   position: relative;
+  grid-column: 2;
+  margin-top: -12px;
 }
 .hero-photo .frame {
   width: 100%;
@@ -1489,11 +1497,18 @@ body.project .block h3 {
 @media (max-width: 880px) {
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 0;
+  }
+  .hero-head,
+  .hero-bio,
+  .hero-photo {
+    grid-column: 1;
   }
   .hero-photo {
     max-width: 240px;
     order: -1;
+    margin-top: 0;
+    margin-bottom: 24px;
   }
   .hero-photo .profiles {
     justify-content: flex-start;
@@ -1685,11 +1700,20 @@ body.project .block h3 {
 @media (max-width: 880px) and (orientation: landscape) and (max-height: 600px) {
   .hero-grid {
     grid-template-columns: 1fr 200px;
-    gap: 36px;
+    gap: 0 36px;
+  }
+  .hero-head {
+    grid-column: 1 / -1;
+  }
+  .hero-bio {
+    grid-column: 1;
   }
   .hero-photo {
+    grid-column: 2;
     order: 0;
     max-width: 200px;
+    margin-top: -10px;
+    margin-bottom: 0;
   }
   .hero-photo .profiles {
     justify-content: space-between;
