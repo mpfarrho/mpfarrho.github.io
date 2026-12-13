@@ -77,26 +77,30 @@ sections:
     nav: Activities
     title: Activities
     blocks:
+      - type: sub
+        text: "Editorial &amp; association"
       - type: entry
         role: "Associate Editor"
         org: '<a href="https://www.cambridge.org/core/journals/macroeconomic-dynamics">Macroeconomic Dynamics</a>'
         date: "2025&ndash;present"
       - type: entry
+        role: "General Secretary"
+        org: 'Austrian Economic Association (<a href="https://www.noeg.ac.at">NOeG</a>)'
+        date: "2025&ndash;2026"
+      - type: sub
+        text: "Affiliations &amp; advisory"
+      - type: entry
         role: "Expert"
         org: "European Commission &ldquo;Macro Modelling and Nowcast Pool,&rdquo; JRC Ispra"
         date: "2020&ndash;2026"
       - type: entry
-        role: "General Secretary"
-        org: 'Austrian Economic Association (<a href="https://www.noeg.ac.at">NOeG</a>)'
-        date: "2025&ndash;2026"
+        role: "Scientific Consultant"
+        org: "Oesterreichische Nationalbank (OeNB)"
+        date: "2021"
       - type: entry
         role: "Research Scholar"
         org: "International Institute for Applied Systems Analysis (IIASA)"
         date: "2020&ndash;2021"
-      - type: entry
-        role: "Scientific Consultant"
-        org: "Oesterreichische Nationalbank (OeNB)"
-        date: "2021"
       - type: sub
         text: "Service &amp; memberships"
       - type: deflist
@@ -109,7 +113,7 @@ sections:
               - "Euro Area Business Cycle Network (EABCN)"
               - "European Economic Association (EEA)"
               - "International Society for Bayesian Analysis (ISBA)"
-          - label: "Other"
+          - label: "Conferences"
             items:
               - text: "Local organizing committee, Annual Meeting NOeG"
                 meta: "CEU, Vienna &middot; 2026"
