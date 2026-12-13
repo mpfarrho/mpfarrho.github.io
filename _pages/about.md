@@ -12,7 +12,7 @@ profile:
 ---
 
 <p class="lead">
-  I am an Associate Professor at WU Vienna University of Economics and Business (<a href="https://www.wu.ac.at/en/economics/">Department of Economics</a>), working on econometrics for macroeconomic and financial applications. I serve as an Associate Editor for <a href="https://www.cambridge.org/core/journals/macroeconomic-dynamics"><i>Macroeconomic Dynamics</i></a> and have advised policy institutions including the European Commission&rsquo;s Joint Research Centre (JRC) and the Oesterreichische Nationalbank (OeNB).
+  I am an Associate Professor at WU Vienna University of Economics and Business (<a href="https://www.wu.ac.at/en/economics/">Department of Economics</a>), working on econometrics for macroeconomic and financial applications. I serve as an Associate Editor for <a href="https://www.cambridge.org/core/journals/macroeconomic-dynamics">Macroeconomic Dynamics</a> and have advised policy institutions including the European Commission&rsquo;s Joint Research Centre (JRC) and the Oesterreichische Nationalbank (OeNB).
 </p>
 <p class="note">
   My research focuses on empirical macroeconomics, business cycle analysis, and forecasting, with methodological work on time series, Bayesian econometrics, and machine learning.
