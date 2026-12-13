@@ -36,10 +36,6 @@ sections:
         org: "Department of Economics, Bocconi University"
         date: "03/2022&ndash;08/2022"
       - type: entry
-        role: "Research Scholar"
-        org: "International Institute for Applied Systems Analysis (IIASA)"
-        date: "11/2020&ndash;10/2021"
-      - type: entry
         roles:
           - role: "Postdoc"
             date: "10/2019&ndash;08/2022"
@@ -73,6 +69,10 @@ sections:
         bar_start: "03/2013"
         date: "07/2016"
 
+  - id: selected
+    nav: Selected papers
+    title: Selected papers
+
   - id: activities
     nav: Activities
     title: Activities
@@ -84,11 +84,19 @@ sections:
       - type: entry
         role: "Expert"
         org: "European Commission &ldquo;Macro Modelling and Nowcast Pool,&rdquo; JRC Ispra"
-        date: "12/2020&ndash;present"
+        date: "2020&ndash;2026"
       - type: entry
         role: "General Secretary"
         org: 'Austrian Economic Association (<a href="https://www.noeg.ac.at">NOeG</a>)'
         date: "2025&ndash;2026"
+      - type: entry
+        role: "Research Scholar"
+        org: "International Institute for Applied Systems Analysis (IIASA)"
+        date: "2020&ndash;2021"
+      - type: entry
+        role: "Scientific Consultant"
+        org: "Oesterreichische Nationalbank (OeNB)"
+        date: "2021"
       - type: sub
         text: "Service &amp; memberships"
       - type: deflist

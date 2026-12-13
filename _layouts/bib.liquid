@@ -9,7 +9,8 @@
 {% endcomment %}
 {%- capture venue -%}
 {%- if entry.type == 'article' -%}
-{{ entry.journal }}{% if entry.volume %} {{ entry.volume }}{% if entry.number %}({{ entry.number }}){% endif %}{% endif %}{% if entry.pages %}, {{ entry.pages | replace: '--', '–' }}{% endif %}
+{%- assign venue_url = site.data.venues[entry.abbr].url -%}
+{%- if venue_url -%}<a class="venue" href="{{ venue_url }}" target="_blank" rel="noopener noreferrer">{{ entry.journal }}</a>{%- else -%}{{ entry.journal }}{%- endif -%}{% if entry.volume %} {{ entry.volume }}{% if entry.number %}({{ entry.number }}){% endif %}{% endif %}{% if entry.pages %}, {{ entry.pages | replace: '--', '–' }}{% endif %}{% if page.layout == 'home' and entry.year %}, {{ entry.year }}{% endif %}
 {%- elsif entry.type == 'incollection' -%}
 {{ entry.booktitle }}{% if entry.chapter %}, ch. {{ entry.chapter }}{% endif %}, {{ entry.year }}
 {%- elsif entry.type == 'unpublished' and entry.arxiv -%}
@@ -32,8 +33,29 @@ arXiv:{{ entry.arxiv }}{% if entry.year %} &middot; {{ entry.year }}{% endif %}
   <span class="title">{{ entry.title }}</span>
   <div class="authors">
     {%- for author in entry.author_array -%}
-      {% unless forloop.first %}, {% endunless -%}
-      {{- author.last }}
+      {%- unless forloop.first %}, {% endunless -%}
+      {%- assign coauthor_url = null -%}
+      {%- assign author_last_key = author.last | downcase -%}
+      {%- if site.data.coauthors[author_last_key] -%}
+        {%- for coauthor in site.data.coauthors[author_last_key] -%}
+          {%- if coauthor.firstname contains author.first -%}
+            {%- assign coauthor_url = coauthor.url -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+      {%- if coauthor_url -%}
+        <a
+          href="{{ coauthor_url }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="{{ author.first }} {{ author.last }}"
+        >
+          {{- author.last -}}
+        </a>
+      {%- else -%}
+        {{- author.last -}}
+      {%- endif -%}
     {%- endfor -%}
   </div>
   <div class="meta">
@@ -81,13 +103,16 @@ arXiv:{{ entry.arxiv }}{% if entry.year %} &middot; {{ entry.year }}{% endif %}
     {%- if entry.bibtex_show -%}
       <a class="pill bib-toggle" role="button" tabindex="0" aria-expanded="false">bib</a>
     {%- endif -%}
+    {%- if entry.award -%}
+      <span class="prize">{{ entry.award }}</span>
+    {%- endif -%}
     {%- comment -%}
       Running publication index, flush-right, articles only. `index` is jekyll-
       scholar's 1-based render position (year descending, so 1 = newest); the
       total N is counted live from the same query, so num = N - index + 1 makes
       the newest entry N and the oldest 1, renumbering automatically on rebuild.
     {%- endcomment -%}
-    {%- if entry.type == 'article' -%}
+    {%- if entry.type == 'article' and page.layout != 'home' -%}
       {%- capture pub_total -%}{% bibliography_count --query @article %}{%- endcapture -%}
       {%- assign pub_num = pub_total | minus: index | plus: 1 -%}
       <span class="pubindex">(#{{ pub_num }})</span>

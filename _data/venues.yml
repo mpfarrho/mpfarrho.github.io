@@ -1,9 +1,62 @@
-"AJP":
-  url: https://aapt.scitation.org/journal/ajp
-  color: "#00369f"
+"AiE":
+  url: https://www.emerald.com/insight/publication/series/0731-9053
 
-"PhysRev":
-  url: https://journals.aps.org/
+"AoAS":
+  url: https://www.imstat.org/journals-and-publications/annals-of-applied-statistics/
 
-"Vision":
-  color: "#009f36"
+"EER":
+  url: https://www.sciencedirect.com/journal/european-economic-review
+
+"EconLett":
+  url: https://www.sciencedirect.com/journal/economics-letters
+
+"EmpEcon":
+  url: https://link.springer.com/journal/181
+
+"IER":
+  url: https://onlinelibrary.wiley.com/journal/14682354
+
+"IJoF":
+  url: https://www.sciencedirect.com/journal/international-journal-of-forecasting
+
+"JAE":
+  url: https://onlinelibrary.wiley.com/journal/10991255
+
+"JBCR":
+  url: https://link.springer.com/journal/41549
+
+"JBES":
+  url: https://www.tandfonline.com/journals/ubes20
+
+"JEBO":
+  url: https://www.sciencedirect.com/journal/journal-of-economic-behavior-and-organization
+
+"JEDC":
+  url: https://www.sciencedirect.com/journal/journal-of-economic-dynamics-and-control
+
+"JF":
+  url: https://onlinelibrary.wiley.com/journal/1099131x
+
+"JFEC":
+  url: https://academic.oup.com/jfec
+
+"JoE":
+  url: https://www.sciencedirect.com/journal/journal-of-econometrics
+
+"MacroDyn":
+  url: https://www.cambridge.org/core/journals/macroeconomic-dynamics
+
+"REE":
+  url: https://onlinelibrary.wiley.com/journal/15406229
+
+"SJE":
+  url: https://onlinelibrary.wiley.com/journal/14679442
+
+"SJPE":
+  url: https://onlinelibrary.wiley.com/journal/14679485
+
+"SNDE":
+  url: https://www.degruyter.com/journal/key/snde/html
+
+"SpatStat":
+  url: https://www.sciencedirect.com/journal/spatial-statistics

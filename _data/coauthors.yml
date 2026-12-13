@@ -1,34 +1,75 @@
-"adams":
-  - firstname: ["Edwin", "E.", "E. P.", "Edwin Plimpton"]
-    url: https://en.wikipedia.org/wiki/Edwin_Plimpton_Adams
+"barbaglia":
+  - firstname: ["Luca", "L."]
+    url: https://lucabarbaglia.github.io/
 
-"podolsky":
-  - firstname: ["Boris", "B.", "B. Y.", "Boris Yakovlevich"]
-    url: https://en.wikipedia.org/wiki/Boris_Podolsky
+"böck":
+  - firstname: ["Maximilian", "M."]
+    url: https://maximilian-boeck.webflow.io/
 
-"rosen":
-  - firstname: ["Nathan", "N."]
-    url: https://en.wikipedia.org/wiki/Nathan_Rosen
+"chan":
+  - firstname: ["Joshua", "Joshua C.C.", "Joshua C. C.", "J. C. C."]
+    url: https://joshuachan.org/
 
-"bach":
-  - firstname: ["Johann Sebastian", "J. S."]
-    url: https://en.wikipedia.org/wiki/Johann_Sebastian_Bach
+"clark":
+  - firstname: ["Todd", "Todd E.", "T. E."]
+    url: https://sites.google.com/view/teclark
 
-  - firstname: ["Carl Philipp Emanuel", "C. P. E."]
-    url: https://en.wikipedia.org/wiki/Carl_Philipp_Emanuel_Bach
+"feldkircher":
+  - firstname: ["Martin", "M."]
+    url: https://martin-feldkircher.com/
 
-"przibram":
-  - firstname: ["Karl"]
-    url: https://link.springer.com/article/10.1007/s00016-019-00242-z
+"frattarolo":
+  - firstname: ["Lorenzo", "L."]
+    url: https://lorenzo-frattarolo.github.io/
 
-"schrodinger":
-  - firstname: ["Erwin"]
-    url: https://en.wikipedia.org/wiki/Erwin_Schr%C3%B6dinger
+"hauzenberger":
+  - firstname: ["Niko", "N."]
+    url: https://nhauzenb.github.io/
 
-"lorentz":
-  - firstname: ["Hendrik Antoon"]
-    url: https://en.wikipedia.org/wiki/Hendrik_Lorentz
+"huber":
+  - firstname: ["Florian", "F."]
+    url: https://fhuber7.github.io
 
-"planck":
-  - firstname: ["Max"]
-    url: https://en.wikipedia.org/wiki/Max_Planck
+"klieber":
+  - firstname: ["Karin", "K."]
+    url: https://sites.google.com/view/karinklieber
+
+"koop":
+  - firstname: ["Gary", "G."]
+    url: https://sites.google.com/site/garykoop/
+
+"krisztin":
+  - firstname: ["Tamas", "Tamás", "T."]
+    url: https://sites.google.com/view/tamaskrisztin/
+
+"matthes":
+  - firstname: ["Christian", "C."]
+    url: https://cm1518.github.io/
+
+"mumtaz":
+  - firstname: ["Haroon", "H."]
+    url: https://sites.google.com/site/hmumtaz77/
+
+"onorante":
+  - firstname: ["Luca", "L."]
+    url: https://sites.google.com/view/lucaonorante
+
+"pettenuzzo":
+  - firstname: ["Davide", "D."]
+    url: https://www.davidepettenuzzo.com/
+
+"poon":
+  - firstname: ["Aubrey", "A."]
+    url: https://sites.google.com/view/aubreybcpoon/home
+
+"rossini":
+  - firstname: ["Luca", "L."]
+    url: https://rossiniluca.github.io/web/
+
+"stelzer":
+  - firstname: ["Anna", "A."]
+    url: https://annastelzer.github.io
+
+"zhu":
+  - firstname: ["Dan", "D."]
+    url: https://sites.google.com/view/dan-zhu

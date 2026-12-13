@@ -99,9 +99,18 @@
         <div class="content">
           {% for s in site.data.cv.sections %}
             <section class="block" id="{{ s.id }}">
-              <h2>{{ s.title }}</h2>
+              {% if s.id == 'selected' %}
+                <div class="block-head">
+                  <h2>{{ s.title }}</h2>
+                  <a class="section-more" href="{{ '/research/' | relative_url }}">All publications &rarr;</a>
+                </div>
+              {% else %}
+                <h2>{{ s.title }}</h2>
+              {% endif %}
               <div class="block-rule"></div>
-              {% if s.id == 'cv' or s.id == 'education' %}
+              {% if s.id == 'selected' %}
+                {% bibliography --query @*[selected=true]* %}
+              {% elsif s.id == 'cv' or s.id == 'education' %}
                 {% include cv_timeline_entries.liquid blocks=s.blocks %}
               {% else %}
                 {% for b in s.blocks %}
