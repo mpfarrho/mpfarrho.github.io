@@ -383,7 +383,6 @@ li {
   border-radius: 4px;
   overflow: hidden;
   background: #f4f4f3;
-  box-shadow: 0 12px 28px -14px rgba(15, 23, 36, 0.28);
 }
 .hero-photo picture {
   display: block;
@@ -1794,7 +1793,6 @@ html[data-theme="dark"] {
   }
   .hero-photo .frame {
     background: #191c21;
-    box-shadow: 0 14px 32px -12px rgba(236, 240, 246, 0.3);
   }
   .hero-photo img {
     filter: grayscale(0.12) brightness(0.94) contrast(1.02);
