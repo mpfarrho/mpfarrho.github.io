@@ -1,9 +1,9 @@
 # Google Scholar citation counts, written by bin/update_scholar_citations.py.
 metadata:
-  last_updated: '2026-12-10'
-  total_citations: 988
+  last_updated: '2026-12-21'
+  total_citations: 1002
   h_index: 16
-  i10_index: 25
+  i10_index: 26
   by_year:
     - year: '2019'
       citations: 6
@@ -16,11 +16,11 @@ metadata:
     - year: '2023'
       citations: 118
     - year: '2024'
-      citations: 199
+      citations: 198
     - year: '2025'
-      citations: 206
+      citations: 204
     - year: '2026'
-      citations: 262
+      citations: 275
 papers:
   'ymlNJ_UAAAAJ:0EnyYjriUFMC':
     title: 'Forecasts with Bayesian vector autoregressions under real time conditions'
@@ -41,7 +41,7 @@ papers:
   'ymlNJ_UAAAAJ:7PzlFSSx8tAC':
     title: 'Nowcasting economic activity in European regions using a mixed-frequency dynamic factor model'
     year: '2025'
-    citations: 11
+    citations: 13
   'ymlNJ_UAAAAJ:8k81kl-MbHgC':
     title: 'Measuring the Effectiveness of US Monetary Policy during the COVID-19 Recession'
     year: '2021'
@@ -49,11 +49,11 @@ papers:
   'ymlNJ_UAAAAJ:9ZlFYXVOiuMC':
     title: 'General Bayesian time‐varying parameter vector autoregressions for modeling government bond yields'
     year: '2023'
-    citations: 23
+    citations: 25
   'ymlNJ_UAAAAJ:HDshCWvjkbEC':
     title: 'General Seemingly Unrelated Local Projections'
     year: '2024'
-    citations: 15
+    citations: 16
   'ymlNJ_UAAAAJ:IWHjjKOFINEC':
     title: 'Bayesian nonparametric methods for macroeconomic forecasting'
     year: '2024'
@@ -69,7 +69,7 @@ papers:
   'ymlNJ_UAAAAJ:MXK_kJrjxJIC':
     title: 'Nowcasting in a Pandemic using Non-Parametric Mixed Frequency VARs'
     year: '2023'
-    citations: 158
+    citations: 159
   'ymlNJ_UAAAAJ:NMxIlDl6LWMC':
     title: 'Are there asymmetries in euro area monetary policy transmission?'
     year: '2026'
@@ -81,7 +81,7 @@ papers:
   'ymlNJ_UAAAAJ:RHpTSmoSYBkC':
     title: 'Scenario analysis with multivariate Bayesian machine learning models'
     year: '2025'
-    citations: 9
+    citations: 10
   'ymlNJ_UAAAAJ:TQgYirikUcIC':
     title: 'Asymmetries in International Financial Spillovers'
     year: '2024'
@@ -101,7 +101,7 @@ papers:
   'ymlNJ_UAAAAJ:WF5omc3nYNoC':
     title: 'A Bayesian panel vector autoregression to analyze the impact of climate shocks on high-income economies'
     year: '2023'
-    citations: 30
+    citations: 31
   'ymlNJ_UAAAAJ:YOwf2qJgpHMC':
     title: 'Approximate Bayesian inference and forecasting in huge-dimensional multi-country VARs'
     year: '2022'
@@ -125,7 +125,7 @@ papers:
   'ymlNJ_UAAAAJ:_kc_bZDykSQC':
     title: 'Tail Forecasting with Multivariate Bayesian Additive Regression Trees'
     year: '2023'
-    citations: 114
+    citations: 116
   'ymlNJ_UAAAAJ:bEWYMUwI8FkC':
     title: 'A Bayesian Gaussian Process Dynamic Factor Model'
     year: '2025'
@@ -137,7 +137,7 @@ papers:
   'ymlNJ_UAAAAJ:e5wmG9Sq2KIC':
     title: 'Belief Shocks and Implications of Expectations About Growth‐at‐Risk'
     year: '2025'
-    citations: 2
+    citations: 3
   'ymlNJ_UAAAAJ:hMod-77fHWUC':
     title: 'Conditional projection methods for large-scale Bayesian VARs'
     year: '2026'
@@ -157,7 +157,7 @@ papers:
   'ymlNJ_UAAAAJ:kNdYIx-mwKoC':
     title: 'On the effectiveness of the European Central Bank''s conventional and unconventional policies under uncertainty'
     year: '2021'
-    citations: 49
+    citations: 51
   'ymlNJ_UAAAAJ:mVmsd5A6BfQC':
     title: 'Forecasting euro area inflation using a huge panel of survey expectations'
     year: '2024'
@@ -165,7 +165,7 @@ papers:
   'ymlNJ_UAAAAJ:qxL8FJ1GzNcC':
     title: 'Investigating growth-at-risk using a multicountry nonparametric quantile factor model'
     year: '2024'
-    citations: 49
+    citations: 50
   'ymlNJ_UAAAAJ:r0BpntZqJG4C':
     title: 'Large Bayesian VARs for Binary, Censored and Count Variables'
     year: '2026'

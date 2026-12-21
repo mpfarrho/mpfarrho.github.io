@@ -36,7 +36,14 @@
       </span>
     {%- endif -%}
     <span class="gs-readout">
-      {{- gs_meta.total_citations }}
+      {%- if gs_meta.total_citations >= 1000 -%}
+        {%- assign gs_hundreds = gs_meta.total_citations | divided_by: 100 -%}
+        {%- assign gs_k = gs_hundreds | divided_by: 10 -%}
+        {%- assign gs_rem = gs_hundreds | modulo: 10 -%}
+        {{- gs_k }}.{{ gs_rem }}k+
+      {%- else -%}
+        {{- gs_meta.total_citations }}
+      {%- endif %}
       {% if gs_meta.total_citations == 1 %}cite{% else %}cites{% endif -%}
       {%- if gs_meta.h_index %} &middot; h {{ gs_meta.h_index }}{% endif -%}
     </span>
