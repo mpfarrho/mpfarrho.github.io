@@ -42,8 +42,9 @@
   --accent: #3b5c7e;
   --accent-2: #6e94b8;
   --accent-ink: #3b5c7e; /* accent used as text/hover colour */
-  /* text links: colour (shared by text and underline), hover colour, hover marker */
+  /* text links: colour, resting underline, hover colour, hover marker */
   --link: #3b5c7e;
+  --link-underline: currentColor;
   --link-hover: #344f6d;
   --link-marker: #c6daee;
   --gs-bar: #c5d3e2;
@@ -58,24 +59,25 @@
 }
 html[data-theme="dark"] {
   --bg: #000000;
-  --bg-tint: #0a0a0a;
-  --ink: #e6edf3;
-  --muted: #bbc1c8;
-  --faint: #9aa1a9;
-  --rule: #21262d;
-  --rule-soft: #121417;
-  /* slate navy: too dark for text on black, so it only draws lines here;
-     text and hovers that used the accent switch to --accent-ink (white) */
-  --accent: #2e4c68;
-  --accent-2: #5e84a6;
-  --accent-ink: #ffffff;
-  --link: #5e84a6;
+  --bg-tint: #0a0c0e;
+  --ink: #ffffff;
+  --muted: #a8b5bd;
+  --faint: #75838c;
+  --rule: #1f262b;
+  --rule-soft: #12171a;
+  /* brushed titanium: cool metallic blue-silver (~199deg) for accents and links,
+     with pure white primary ink on true black */
+  --accent: #3d6375;
+  --accent-2: #99b8c7;
+  --accent-ink: #b0ccd9;
+  --link: #b0ccd9;
+  --link-underline: #5a7d8f;
   --link-hover: #ffffff;
-  --link-marker: #274158;
-  --gs-bar: #2a3d50;
-  --gs-bar-hover: #8ab4dc;
-  --cv-bar-past: #3b556e;
-  --cv-bar-prev: #263849;
+  --link-marker: #18303d;
+  --gs-bar: #2d4957;
+  --gs-bar-hover: #b0ccd9;
+  --cv-bar-past: #38515e;
+  --cv-bar-prev: #243640;
 }
 
 /* ---------- base / reset ---------- */
@@ -143,13 +145,14 @@ body.project a:focus {
 body.project .block > p a,
 body.project .block li a {
   color: var(--link);
-  text-decoration: underline solid currentColor;
+  text-decoration: underline solid var(--link-underline);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   border-radius: 2px;
   transition:
     background 0.15s,
-    color 0.15s;
+    color 0.15s,
+    text-decoration-color 0.15s;
 }
 .lead a:hover,
 .note a:hover,
@@ -165,6 +168,7 @@ body.project .block > p a:hover,
 body.project .block li a:hover {
   color: var(--link-hover);
   background: var(--link-marker);
+  text-decoration-color: var(--link-hover);
 }
 /* typography niceties: even out multi-line headings, avoid orphan words in
    prose (no-ops in browsers without text-wrap support) */
@@ -1447,10 +1451,9 @@ footer {
   color: var(--faint);
 }
 .colophon {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 11.5px;
   color: var(--faint);
-  letter-spacing: 0.02em;
 }
 
 /* single-column prose page (page-plain layout, e.g. the legal notice): the
@@ -1816,6 +1819,7 @@ html[data-theme="dark"] {
     --accent-2: #6e94b8;
     --accent-ink: #3b5c7e;
     --link: #3b5c7e;
+    --link-underline: currentColor;
     --link-hover: #344f6d;
     --link-marker: #c6daee;
     --gs-bar: #c5d3e2;

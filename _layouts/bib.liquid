@@ -3,8 +3,7 @@
 {% comment %}
   Per-entry template for jekyll-scholar's {% bibliography %} (set via
   scholar.bibliography_template: bib). Emits the research mockup's .pub markup.
-  Pills link to real bib fields (arxiv / html / code); the "bib" pill toggles the
-  BibTeX block (toggle JS lives in _includes/head.liquid). All authors are
+  Pills link to real bib fields (arxiv / html / code). All authors are
   listed by surname only, with no truncation.
 {% endcomment %}
 {%- capture venue -%}
@@ -100,9 +99,6 @@ arXiv:{{ entry.arxiv }}{% if entry.year %} &middot; {{ entry.year }}{% endif %}
     {%- if entry.code -%}
       <a class="pill" href="{{ entry.code }}">code</a>
     {%- endif -%}
-    {%- if entry.bibtex_show -%}
-      <a class="pill bib-toggle" role="button" tabindex="0" aria-expanded="false">bib</a>
-    {%- endif -%}
     {%- if entry.award -%}
       <span class="prize">{{ entry.award }}</span>
     {%- endif -%}
@@ -118,10 +114,4 @@ arXiv:{{ entry.arxiv }}{% if entry.year %} &middot; {{ entry.year }}{% endif %}
       <span class="pubindex">(#{{ pub_num }})</span>
     {%- endif -%}
   </div>
-  {%- if entry.bibtex_show -%}
-    <div class="pub-bibtex" hidden>
-      <button class="bib-copy" type="button" aria-label="Copy BibTeX to clipboard">copy</button>
-      <pre>{{ entry.bibtex | hideCustomBibtex | escape }}</pre>
-    </div>
-  {%- endif -%}
 </div>

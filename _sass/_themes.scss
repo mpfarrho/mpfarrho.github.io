@@ -88,28 +88,27 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  // Redesign palette (dark): true black (OLED) with neutral grays. Matches the
-  // custom pages: text accents and hovers are white, the slate-navy accent only
-  // draws lines and filled backgrounds (which then carry white text)
+  // Redesign palette (dark): true black (OLED) with pure white ink and brushed
+  // titanium (~199deg cool blue-silver) accents and links
   --global-bg-color: #000000;
-  --global-code-bg-color: #0d0d0d;
-  --global-text-color: #e6edf3;
-  --global-text-color-light: #bbc1c8;
-  --global-theme-color: #ffffff;
+  --global-code-bg-color: #0a0c0e;
+  --global-text-color: #ffffff;
+  --global-text-color-light: #a8b5bd;
+  --global-theme-color: #b0ccd9;
   --global-hover-color: #ffffff;
   --global-hover-text-color: #ffffff;
-  --global-accent-line-color: #2e4c68;
-  --global-chip-border-color: #21262d;
-  --global-link-color: #5e84a6;
+  --global-accent-line-color: #3d6375;
+  --global-chip-border-color: #1f262b;
+  --global-link-color: #b0ccd9;
   --global-link-hover-color: #ffffff;
-  --global-link-marker-color: #274158;
+  --global-link-marker-color: #18303d;
   --global-footer-bg-color: #000000;
-  --global-footer-text-color: #bbc1c8;
-  --global-footer-link-color: #bbc1c8;
-  --global-distill-app-color: #bbc1c8;
-  --global-divider-color: #21262d;
-  --global-heading-border-color: #21262d;
-  --global-card-bg-color: #0a0a0a;
+  --global-footer-text-color: #a8b5bd;
+  --global-footer-link-color: #a8b5bd;
+  --global-distill-app-color: #a8b5bd;
+  --global-divider-color: #1f262b;
+  --global-heading-border-color: #1f262b;
+  --global-card-bg-color: #0a0c0e;
   --rd-shadow: 0 2px 12px -4px rgba(0, 0, 0, 0.55);
   --global-back-to-top-bg-color: rgba(
     #{color.channel(v.$white-color, "red", v.$space: rgb)},
