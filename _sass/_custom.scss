@@ -399,7 +399,6 @@ li {
   object-fit: cover;
   object-position: center top;
   display: block;
-  filter: grayscale(0.12) contrast(1.02);
 }
 .photo-cap {
   font-family: var(--mono);
@@ -1796,9 +1795,6 @@ html[data-theme="dark"] {
   }
   .hero-photo .frame {
     background: #191c21;
-  }
-  .hero-photo img {
-    filter: grayscale(0.12) brightness(0.94) contrast(1.02);
   }
 }
 
