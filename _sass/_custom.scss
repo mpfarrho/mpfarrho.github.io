@@ -49,8 +49,8 @@
   --link-marker: #c6daee;
   --gs-bar: #c5d3e2;
   --gs-bar-hover: #3b5c7e;
-  --cv-bar-past: #b8c8d8;
-  --cv-bar-prev: #d3dde7;
+  --cv-bar-past: #6788a9;
+  --cv-bar-prev: #8faac4;
   --serif: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
   --serif-text: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "IBM Plex Sans", system-ui, -apple-system, Segoe UI, sans-serif;
@@ -76,8 +76,8 @@ html[data-theme="dark"] {
   --link-marker: #18303d;
   --gs-bar: #2d4957;
   --gs-bar-hover: #b0ccd9;
-  --cv-bar-past: #38515e;
-  --cv-bar-prev: #243640;
+  --cv-bar-past: #6e94a8;
+  --cv-bar-prev: #4f6f80;
 }
 
 /* ---------- base / reset ---------- */
@@ -386,7 +386,7 @@ li {
   aspect-ratio: 1 / 1.12;
   border-radius: 4px;
   overflow: hidden;
-  background: #f4f4f3;
+  background: #c3c4c6;
 }
 .hero-photo picture {
   display: block;
@@ -1794,7 +1794,7 @@ html[data-theme="dark"] {
     height: 2px;
   }
   .hero-photo .frame {
-    background: #191c21;
+    background: #2d2f34;
   }
 }
 
@@ -1820,8 +1820,8 @@ html[data-theme="dark"] {
     --link-marker: #c6daee;
     --gs-bar: #c5d3e2;
     --gs-bar-hover: #3b5c7e;
-    --cv-bar-past: #b8c8d8;
-    --cv-bar-prev: #d3dde7;
+    --cv-bar-past: #6788a9;
+    --cv-bar-prev: #8faac4;
   }
   .site-header,
   .sticky-stack,
